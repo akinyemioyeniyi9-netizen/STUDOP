@@ -78,7 +78,7 @@ const records=[
     "id": "MC07",
     "methodId": "M08",
     "label": "Invalid cancellation",
-    "choice": "I removed terms rather than dividing numerator and denominator by the same factor.",
+    "choice": "I subtracted one from numerator and denominator instead of dividing by a common factor.",
     "explanation": "Cancellation preserves value only when a common nonzero factor is removed.",
     "counterexample": "(2+4)/(2+6) = 6/8, not 4/6.",
     "correctiveExample": "(3+6)/(3+9) = 9/12 = 3/4.",
@@ -248,7 +248,8 @@ function trigger(id,q,response,w){
  case 'MC18':return response&&scalar(response.median,q.answer.mean)&&!scalar(q.answer.mean,q.answer.median);
  default:return false;
  }}
-export function diagnose(q,response,{witness,explanationChoice}={}){
+export function diagnose(q,response,options={}){
+ if(!options||typeof options!=='object'||Array.isArray(options))return invalid('INVALID_DIAGNOSTIC_OPTIONS');const {witness,explanationChoice}=options;
  const check=verifyQuestion(q);if(check.status!=='valid')return check;
  const a=assessQuestion(q,response,witness);if(a.status!=='valid')return a;
  const score=a.value.answer,reason=a.value.reasoning;
@@ -257,7 +258,7 @@ export function diagnose(q,response,{witness,explanationChoice}={}){
  if(hits.length!==1)return valid({status:'unknown',message:'This response does not establish a particular misconception. Show your method.'});
  const rule=MISCONCEPTIONS[hits[0]];
  if(explanationChoice!==rule.choice)return valid({status:'clarification',candidateId:rule.id,prompt:rule.disambiguatingPrompt,choice:rule.choice});
- const fresh=generate(q.task.methodId,(q.seed+1)>>>0);return valid({status:'candidate-pattern',candidateId:rule.id,explanation:rule.explanation,counterexample:rule.counterexample,correctiveExample:rule.correctiveExample,freshPractice:fresh.status==='valid'?{methodId:q.task.methodId,seed:fresh.value.seed,itemId:fresh.value.id}:null,publicationStatus:rule.publicationStatus});
+ let fresh=null;for(let i=1;i<=8;i++){const candidate=generate(q.task.methodId,(q.seed+i)>>>0);if(candidate.status==='valid'&&candidate.value.prompt!==q.prompt){fresh=candidate;break;}}return valid({status:'candidate-pattern',candidateId:rule.id,explanation:rule.explanation,counterexample:rule.counterexample,correctiveExample:rule.correctiveExample,freshPractice:fresh?.status==='valid'?{methodId:q.task.methodId,seed:fresh.value.seed,itemId:fresh.value.id}:null,publicationStatus:rule.publicationStatus});
 }
 // Explicit conceptual fixture for MC17, not a numerical response inference.
 export function probabilityConcept(response){if(response==='must-alternate')return valid({status:'clarification',candidateId:'MC17',prompt:MISCONCEPTIONS.MC17.disambiguatingPrompt,choice:MISCONCEPTIONS.MC17.choice});if(response==='independent')return valid({status:'no-candidate'});return valid({status:'unknown'});}
