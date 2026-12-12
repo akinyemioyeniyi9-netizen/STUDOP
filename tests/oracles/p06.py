@@ -48,4 +48,22 @@ for _ in range(100):
     eq(["Divide",d,d],1,[r],[]);eq(["Divide",d,d],1,[r],[],[r])
     eq(["Multiply",0,["Divide",1,d]],0,[r],[])
     eq(["Divide",["Multiply",d,["Add","x",2]],d],["Add","x",2],[r],[])
+# Additional independently evaluated rational coefficients, fractional roots and
+# nontrivial rational-function equivalence with explicit domain restrictions.
+for _ in range(100):
+    a,b,c=[rng.randint(1,15) for i in range(3)]
+    r=sp.Rational(b,a)
+    q=sp.Rational(c,b)
+    d=["Subtract",["Multiply",a,"x"],b]
+    numerator=["Add","x",c]
+    original=["Divide",numerator,d]
+    scaled=["Divide",["Multiply",c,numerator],["Multiply",c,d]]
+    eq(original,scaled,[r],[r])
+    eq(original,["Divide",["Add",numerator,1],d],[r],[r])
+    eq(["Power",d,-1],["Divide",1,d],[r],[r])
+    # Rational roots from independently solved linear and quadratic equations.
+    solve(["Multiply",a,"x"],b)
+    solve(["Multiply",d,["Subtract",["Multiply",b,"x"],c]],0,[r])
+    z=r+q
+    cases.append({"op":"substitute","args":[original,num(z)],"value":num(expr(original).subs(x,z))})
 print(json.dumps({"sympy":sp.__version__,"seed":60317,"cases":cases},separators=(",",":")))

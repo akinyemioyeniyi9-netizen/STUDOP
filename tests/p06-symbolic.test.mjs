@@ -43,3 +43,9 @@ test('P06 bounded input and MathJSON validation',()=>{
  const cyclic=['Negate'];cyclic.push(cyclic);invalid(s.fromMathJSON(cyclic),'AST_RESOURCE_LIMIT');
  invalid(s.fromMathJSON(['Add',,'x']),'INVALID_AST');
 });
+
+test('P06 adversarial division juxtaposition and explicit domain regression',()=>{
+ for(const input of ['1/-2x','1/2^2x','1/(2)(x+1)','x/-x(x+1)','1/(2)x','1/2*3x'])invalid(s.parseSymbolic(input),'AMBIGUOUS_DIVISION','ambiguous');
+ eq('1/(-2x)','-1/(2x)');eq('(1/2)x','x/2');eq('1/2+3x','3x+1/2');eq('(1/2)*(x+1)','(x+1)/2');
+ invalid(s.analyse('x',{kind:'real',variable:'x',excluded:null}),'INVALID_DOMAIN');
+});

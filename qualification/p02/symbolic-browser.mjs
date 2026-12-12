@@ -8,7 +8,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';import {createServer} from 'node:http';import {build} from 'esbuild';
 const root=resolve('../..'),evidence=resolve(root,'evidence-ci/p06');await mkdir(evidence,{recursive:true});
 const python=process.env.P06_PYTHON;if(!python)throw Error('Pinned SymPy interpreter required');
-const oracle=JSON.parse(execFileSync(python,[root+'/tests/oracles/p06.py'],{encoding:'utf8',timeout:120000,maxBuffer:20*1024*1024}));assert.equal(oracle.sympy,'1.14.0');assert.equal(oracle.cases.length,1600);
+const oracle=JSON.parse(execFileSync(python,[root+'/tests/oracles/p06.py'],{encoding:'utf8',timeout:120000,maxBuffer:20*1024*1024}));assert.equal(oracle.sympy,'1.14.0');assert.equal(oracle.cases.length,2200);
 await writeFile(evidence+'/oracle.json',JSON.stringify(oracle));for(const [i,c] of oracle.cases.entries())assert.deepEqual(s[c.op](...c.args),{status:'valid',value:c.value},'Node '+i);
 const ce=new ComputeEngine();const inputs=['2x+3','3(x+2)','x/x','(x-2)/(x-2)','x^2=4','3x+5=20'];
 for(const input of inputs){const r=fromCortexText(ce,input);assert.equal(r.status,'valid',input+' '+JSON.stringify(r));}
