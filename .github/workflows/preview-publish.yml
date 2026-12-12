@@ -17,9 +17,9 @@ jobs:
       pages: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE_SHA: 5832f56ce3b4871023891163aad6db21c383d1a8
-      BUILD_SHA: b57b05fa0893100789ab499a27710c75fe2d43f6
-      BUILD_RUN: '48936192177'
+      SOURCE_SHA: f8c16300f96aecb4dc9092f82a674df0dfd153c2
+      BUILD_SHA: 81e1a0543dc401e10a04cc951992d4d29a6ac54b
+      BUILD_RUN: '48999790043'
       PAGES_BASE: c18f910150ae91637114e743f967ca1da56e16f9
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -28,7 +28,7 @@ jobs:
       - name: Verify exact source and build gates
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
-          for id in 48936007983 48936008048; do
+          for id in 48999732894 48999732984; do
             gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
             test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$SOURCE_SHA success"
           done
