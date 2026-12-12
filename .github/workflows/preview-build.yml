@@ -4,17 +4,27 @@ on:
     branches: [preview-build]
 permissions:
   contents: read
+  actions: read
 env:
   NEXT_TELEMETRY_DISABLED: '1'
-  STUDOP_SOURCE_SHA: fca50ae9811daa26762400993fa35d99c86cf964
+  STUDOP_SOURCE_SHA: 5832f56ce3b4871023891163aad6db21c383d1a8
 concurrency:
   group: studop-preview-build
   cancel-in-progress: true
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
+      - name: Require successful Bundle 4 post-merge checks before building
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 48936007983 48936008048; do
+            gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+            test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$STUDOP_SOURCE_SHA success"
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$STUDOP_SOURCE_SHA"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
