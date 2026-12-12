@@ -1,0 +1,44 @@
+[
+  {
+    "name": "core-js-3.38.1",
+    "repo": "zloirock/core-js",
+    "ref": "v3.38.1",
+    "path": "LICENSE",
+    "blob": "761cc945d028ea066ac01e71c4422b0a152127ee"
+  },
+  {
+    "name": "object-assign-4.1.1",
+    "repo": "sindresorhus/object-assign",
+    "ref": "v4.1.1",
+    "path": "license",
+    "blob": "654d0bfe943437d43242325b1fbcff5f400d84ee"
+  },
+  {
+    "name": "whatwg-fetch-3.0.0",
+    "repo": "JakeChampion/fetch",
+    "ref": "v3.0.0",
+    "path": "LICENSE",
+    "blob": "0e319d55ddcbfdaea402f24d053d305cef512608"
+  },
+  {
+    "name": "fromentries",
+    "repo": "feross/fromentries",
+    "ref": "29b52a850bb3a47c390937631c2638edf3443942",
+    "path": "LICENSE",
+    "blob": "c7e6852752b72edbf0eb6b2adef53f0863ae5876"
+  },
+  {
+    "name": "tc39-object-from-entries",
+    "repo": "tc39/proposal-object-from-entries",
+    "ref": "e4837799c1586a07c101570b27997497e5290c22",
+    "path": "LICENSE",
+    "blob": "6e78ec9749e6eba9f8ca521bfa8f19c5ba707537"
+  },
+  {
+    "name": "tc39-has-own",
+    "repo": "tc39/proposal-accessible-object-hasownproperty",
+    "ref": "main",
+    "path": "LICENSE",
+    "blob": "91e9e3284a86a5b3bf92e98fa6d66ac9eabcbb9f"
+  }
+]
