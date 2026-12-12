@@ -3,3 +3,6 @@ Sponsor explicitly requested deployment following recommendation to deploy only 
 
 ## Bundle 4 refresh
 Sponsor requests deployment after both post-merge checks pass. Exact source 5832f56ce3b4871023891163aad6db21c383d1a8. Gated by runs 48936007983 and 48936008048. Prior shell-only redistribution and preview regression gates retained. Engine code remains unpublished in learner UI.
+
+## Corrected Bundle 4 refresh
+Original deployment gates failed closed on WebKit preview regression. Corrective PR #9 merged at f8c16300f96aecb4dc9092f82a674df0dfd153c2. Require both corrected main post-merge runs 48999732894 and 48999732984. Preserve actual route matrix, licence and audit gates; no learner publication.
