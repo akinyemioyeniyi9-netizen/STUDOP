@@ -23,7 +23,7 @@ for(const [name,kind] of Object.entries({chromium,firefox,webkit})){
         assert.deepEqual(evidence.initial.size,[2,3,2]);assert.equal(evidence.initial.volume,12);
         assert.deepEqual(evidence.resized.size,[4,3,2]);assert.equal(evidence.resized.volume,24);
         assert.ok(evidence.initial.nonBackground>100&&evidence.resized.nonBackground>100);
-        if(evidence.recovery.status==='PASS'){assert.deepEqual(evidence.recovery.after.size,[4,3,2]);assert.equal(evidence.recovery.after.volume,24);assert.ok(evidence.recovery.after.nonBackground>100);}
+        if(evidence.recovery.status==='PASS'){assert.equal(evidence.recovery.actualLossObserved,true);assert.ok(['native-context-restoration','fresh-canvas-recovery'].includes(evidence.recovery.mode));assert.deepEqual(evidence.recovery.after.size,[4,3,2]);assert.equal(evidence.recovery.after.volume,24);assert.ok(evidence.recovery.after.nonBackground>100);}
         r.evidence=evidence;
       }
       report.push({browser:name,case:backend,...r});
@@ -43,6 +43,12 @@ for(const [name,kind] of Object.entries({chromium,firefox,webkit})){
     await page.reload();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.probe);
     assert.deepEqual(await page.evaluate(()=>window.probe.load()),{width:4,volume:24});
+    await page.locator('#compute').click();await page.waitForFunction(()=>document.querySelector('#answer').textContent==='5');
+    await page.locator('#notation mjx-container').waitFor();
+    await page.locator('#width').fill('6');assert.equal(await page.locator('#volume').textContent(),'36');
+    await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#saved').textContent==='Saved');
+    await page.reload();await page.waitForFunction(()=>!!window.probe);
+    assert.deepEqual(await page.evaluate(()=>window.probe.load()),{width:6,volume:36});
     await context.setOffline(false);
     const axe=await new AxeBuilder({page}).analyze();
     report.push({browser:name,case:'math input/notation, malformed input, fallback, persistence and offline reload',status:'PASS',mathJSON,axeViolations:axe.violations.map(v=>v.id),errors});

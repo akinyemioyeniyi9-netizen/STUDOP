@@ -22,15 +22,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: .node-version
-      - name: Bootstrap candidate versions only when lock absent
+      - name: Install reviewed candidate lock
         run: |
           mkdir -p evidence
-          if [ ! -f package-lock.json ]; then
-            npm install --ignore-scripts
-            base64 -w 4096 package-lock.json | sed 's/^/P02_LOCK:/'
-            sha256sum package-lock.json
-            echo 'P02_LOCK_PENDING=true' >> "$GITHUB_ENV"
-          fi
+          git ls-files --error-unmatch package-lock.json
+          echo '844b2736d552ff19fff044963db79fb2bc0bfabd6c395aafdc5202c428e80e5d  package-lock.json' | sha256sum --check
           cp package.json evidence/candidate-package.json
           cp package-lock.json evidence/candidate-lock.json
           npm ci --ignore-scripts
@@ -66,5 +62,5 @@ jobs:
       - name: Require committed candidate lock
         if: always()
         run: |
-          test "${P02_LOCK_PENDING:-false}" = false
+          git ls-files --error-unmatch package-lock.json
           git diff --exit-code -- package.json package-lock.json

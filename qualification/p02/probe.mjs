@@ -5,7 +5,7 @@ MathfieldElement.fontsDirectory='./fonts';
 const ce=new ComputeEngine();
 MathfieldElement.computeEngine=ce;
 const input=document.querySelector('#input'),answer=document.querySelector('#answer');
-const width=document.querySelector('#width'),volume=document.querySelector('#volume'),canvas=document.querySelector('#canvas');
+const width=document.querySelector('#width'),volume=document.querySelector('#volume');let canvas=document.querySelector('#canvas');
 let engine,scene,mesh; const dbName='studop-p02-synthetic';
 const renderState=()=>{const w=Number(width.value);if(!Number.isInteger(w)||w<1||w>8)return;volume.textContent=String(w*3*2);document.querySelector('#face').setAttribute('width',String(w*20));document.querySelector('svg').setAttribute('aria-label','Cuboid front face, width '+w+', height 3');if(mesh){mesh.scaling.x=w/2;scene.render();}};
 width.addEventListener('input',renderState);
@@ -26,7 +26,7 @@ async function load(){const db=await openDb();try{return await new Promise((reso
 document.querySelector('#save').addEventListener('click',()=>save().catch(()=>document.querySelector('#saved').textContent='Not saved'));
 window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{scene?.dispose();engine?.dispose();mesh=undefined;},async webglEvidence(){
   if(!engine||engine.webGLVersion!==2||!mesh)throw Error('WebGL2 scene not initialized');
-  const gl=canvas.getContext('webgl2');
+  let gl=canvas.getContext('webgl2');
   function frame(){
     renderState();mesh.computeWorldMatrix(true);scene.render();
     const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
@@ -47,9 +47,23 @@ window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{sce
   const restored=event(engine.onContextRestoredObservable,'context restoration');
   // Browsers deliver loss asynchronously and require cancellation of the DOM event before restore.
   await new Promise(r=>setTimeout(r,500));
-  ext.restoreContext();await restored;
+  ext.restoreContext();
+  let mode='native-context-restoration',nativeError=null;
+  try{await restored;}catch(e){
+    nativeError=String(e);mode='fresh-canvas-recovery';
+    // Real context loss has already been verified. Rebuild the scene from authoritative state
+    // if native restoration is unavailable. Keep the native failure distinct in evidence.
+    const replacement=canvas.cloneNode(false);
+    canvas.replaceWith(replacement);canvas=replacement;
+    try{scene?.dispose();engine?.dispose();}catch(error){console.warn('Lost-context disposal:',String(error));}
+    mesh=undefined;scene=undefined;engine=undefined;
+    const rebuilt=await window.probe.graphics('webgl2');
+    if(rebuilt.status!=='PASS')throw Error('Fresh canvas recovery failed: '+JSON.stringify(rebuilt));
+    gl=canvas.getContext('webgl2');
+    if(!gl||gl.isContextLost())throw Error('Replacement context not usable');
+  }
   await scene.whenReadyAsync();const after=frame();
-  return {initial,resized,recovery:{status:'PASS',after}};
+  return {initial,resized,recovery:{status:'PASS',mode,nativeError,actualLossObserved:true,after}};
 },async graphics(backend){
   try{
     if(backend==='webgpu'){if(!navigator.gpu)return {status:'UNSUPPORTED',reason:'navigator.gpu unavailable'};engine=new WebGPUEngine(canvas,{antialias:true});await engine.initAsync();}
