@@ -222,9 +222,9 @@ const records=[
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 export const MISCONCEPTIONS=freeze(Object.fromEntries(records.map(x=>[x.id,x])));
 const valid=v=>({status:'valid',value:v}),invalid=code=>({status:'invalid',code});
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const exactEvent=(e,expected)=>!!e&&typeof e==='object'&&!Array.isArray(e)&&Object.keys(e).length===Object.keys(expected).length&&Object.keys(expected).every(k=>Object.hasOwn(e,k)&&e[k]===expected[k]);
 const scalar=(a,b)=>{if(typeof a!=='string'||typeof b!=='string')return false;const x=evaluate(a),y=evaluate(b);if(x.status!=='valid'||y.status!=='valid')return false;const r=compare(x.value,y.value);return r.status==='valid'&&r.value.order===0;};
-const pair=(a,b)=>Array.isArray(a)&&a.length===2&&a.every((v,i)=>scalar(v,b[i]));
+const pair=(a,b)=>Array.isArray(a)&&a.length===2&&Object.hasOwn(a,0)&&Object.hasOwn(a,1)&&scalar(a[0],b[0])&&scalar(a[1],b[1]);
 function trigger(id,q,response,w){
  const t=q.task,A=Number(t.left?.[0]),B=Number(t.left?.[1]),C=Number(t.right?.[0]),D=Number(t.right?.[1]);
  switch(id){
@@ -266,8 +266,8 @@ export function confirmProbabilityConcept(response,choice){if(response==='must-a
 export function startHints(q){const c=verifyQuestion(q);if(c.status!=='valid')return c;return valid(freeze({itemId:q.id,version:'0.1.0',events:[]}));}
 const stage=['concept','representation','partial-step','worked-solution'];
 export function requestHint(q,state){const c=verifyQuestion(q);if(c.status!=='valid')return c;if(!state||state.itemId!==q.id||state.version!=='0.1.0'||!Array.isArray(state.events)||state.events.length>4)return invalid('INVALID_HINT_STATE');
- for(let i=0;i<state.events.length;i++){const e=state.events[i];if(!same(e,{itemId:q.id,sequence:i+1,stage:stage[i],assisted:true}))return invalid('INVALID_HINT_EVENT');}
- const i=state.events.length;if(i===4)return valid({status:'exhausted',state});const e={itemId:q.id,sequence:i+1,stage:stage[i],assisted:true},next=freeze({itemId:q.id,version:'0.1.0',events:[...state.events,e]});
+ for(let i=0;i<state.events.length;i++){const e=state.events[i];if(!exactEvent(e,{itemId:q.id,sequence:i+1,stage:stage[i],assisted:true}))return invalid('INVALID_HINT_EVENT');}
+ const i=state.events.length;if(i===4)return valid({status:'exhausted',state});const e={itemId:q.id,sequence:i+1,stage:stage[i],assisted:true},next=freeze({itemId:q.id,version:'0.1.0',events:[...state.events.map((_,j)=>({itemId:q.id,sequence:j+1,stage:stage[j],assisted:true})),e]});
  const hint=i===0?q.steps[0]:i===1?'Represent the problem: '+q.steps[1]:i===2?q.steps[2]:{steps:q.steps,witness:q.witness,answer:q.answer};
  return valid({status:'hint',stage:stage[i],hint,state:next,event:e});}
 export function assessmentEvidence(q,response,witness,hintState){const h=verifyQuestion(q);if(h.status!=='valid')return h;const r=requestHint(q,hintState);if(r.status!=='valid')return r;const a=assessQuestion(q,response,witness);if(a.status!=='valid')return a;return valid({...a.value,assistanceEvents:hintState.events.slice(),assisted:hintState.events.length>0,independent:hintState.events.length===0});}

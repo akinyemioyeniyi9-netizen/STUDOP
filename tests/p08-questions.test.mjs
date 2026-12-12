@@ -52,3 +52,18 @@ test('P08 distinguish exact equivalence from requested final form and retain ste
  for(const [id,response] of cases){const q=yes(generate(id,42));const r=yes(assessQuestion(q,response(q),q.witness));assert.equal(yes(r.answer).correct,false,id);assert.equal(r.reasoning.status,'valid',id);assert.equal(r.stepRecord.methodVersion,q.methodVersion);assert.equal(r.stepRecord.itemId,q.id);assert.equal(r.stepRecord.status,'valid');assert.ok(r.stepRecord.invariant);assert.deepEqual(r.stepRecord.prior,q.task);}
  const q=yes(generate('M17',42));const r=yes(assessQuestion(q,q.answer,{...q.witness,result:q.task.equation}));assert.equal(yes(r.answer).correct,true);assert.equal(r.reasoning.status,'invalid');assert.equal(r.stepRecord.status,'invalid');assert.equal(r.stepRecord.reason,r.reasoning.code);
 });
+
+test('P08 reject missing coordinate evidence and malformed hint events',()=>{
+ for(const [id,mc] of [['M18','MC13'],['M22','MC16']]){
+  const q=yes(generate(id,42));
+  for(const response of [Array(2),[,'1'],['1',]]){
+   const r=yes(diagnose(q,response,{explanationChoice:MISCONCEPTIONS[mc].choice}));
+   assert.equal(r.status,'unknown');
+  }
+ }
+ const q=yes(generate('M09',42));const cyc={};cyc.self=cyc;
+ assert.equal(requestHint(q,{itemId:q.id,version:'0.1.0',events:[cyc]}).code,'INVALID_HINT_EVENT');
+ const event={itemId:q.id,sequence:1,stage:'concept',assisted:true};
+ const state={itemId:q.id,version:'0.1.0',events:[event]};
+ const r=yes(requestHint(q,state));assert.equal(r.stage,'representation');assert.equal(Object.isFrozen(event),false);assert.notEqual(r.state.events[0],event);
+});
