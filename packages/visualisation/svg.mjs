@@ -3,7 +3,7 @@ const NS='http://www.w3.org/2000/svg';
 const el=(name,attrs={},text)=>{const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=String(text);return e;};
 const line=(x1,y1,x2,y2,cls='grid')=>el('line',{x1,y1,x2,y2,class:cls});
 const rect=(x,y,width,height,cls)=>el('rect',{x,y,width,height,class:cls,rx:1});
-const label=(x,y,v,cls='label')=>el('text',{x,y,class:cls},v);
+const label=(x,y,v,cls='label')=>el('text',{x,y,class:'label '+cls},v);
 const circle=(x,y,r,cls)=>el('circle',{cx:x,cy:y,r,class:cls});
 const poly=(pts,cls)=>el('polygon',{points:pts.map(p=>p.join(',')).join(' '),class:cls});
 const X=x=>180+x*10,Y=y=>155-y*10;
@@ -35,7 +35,7 @@ export function renderSVG(svg,id,o){const g=o.geometry;svg.setAttribute('viewBox
   const [x,y]=g.point,[cx,cy]=g.centre,[tx,ty]=g.transformed;add(line(X(cx),Y(cy),X(x),Y(y),'vector'),line(X(cx),Y(cy),X(tx),Y(ty),'image-vector'));
   add(circle(X(tx),Y(ty),5,'image-point'),circle(X(cx),Y(cy),4,'centre-point'),circle(X(x),Y(y),8,'drag-point'));
   // Separate legend and exact semantic result avoid collisions at coincident points.
-  add(label(16,292,'P: original • C: centre • P′: image','small'),label(16,310,'Drag original point or use numeric controls.','small'));svg.lastElementChild?.setAttribute('aria-hidden','true');
+  add(circle(20,286,5,'drag-point'),label(30,290,'Original','small'),circle(115,286,5,'centre-point'),label(125,290,'Centre','small'),circle(215,286,5,'image-point'),label(225,290,'Image','small'),label(16,310,'Drag original point or use numeric controls.','small'));svg.lastElementChild?.setAttribute('aria-hidden','true');
   svg.querySelector('.drag-point')?.setAttribute('data-point','original');
  }
 }
