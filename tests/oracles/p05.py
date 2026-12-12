@@ -56,4 +56,30 @@ for _ in range(80):
         ("triangleArea",[x,y],"cm²",m*n*5000),("parallelogramArea",[x,y],"m²",m*n),
         ("trapeziumArea",[x,y,z],"cm²",(m+n)*o*5000),("cuboidVolume",[x,y,z],"cm³",m*n*o*10**6)]:
         cases.append({"op":"measure","args":[shape,ds,target],"value":quantity(expected,target)})
+# Independent remainder, exact-root and comparison checks.
+from math import isqrt
+for _ in range(200):
+    a,b=rng.randrange(10**50),rng.randrange(1,10**20)
+    q,r=divmod(a,b)
+    cases.append({"op":"divideWithRemainder","args":[val(a),val(b)],"value":{"quotient":val(q),"remainder":val(r)}})
+    x,y=Fraction(rng.randint(-10**12,10**12),rng.randint(1,1000)),Fraction(rng.randint(-10**12,10**12),rng.randint(1,1000))
+    cases.append({"op":"compare","args":[val(x),val(y)],"value":{"order":(x>y)-(x<y),"mode":"exact"}})
+    s=Fraction(rng.randrange(10**25),rng.randrange(1,10**10))
+    sq=s*s
+    root=Fraction(isqrt(sq.numerator),isqrt(sq.denominator))
+    cases.append({"op":"principalRoot","args":[val(sq)],"value":val(root)})
+# Independent sieve; factor product and primality of the input verified by a
+# different approach from the engine's incremental trial division.
+sieve=bytearray(b"\x01")*10001
+sieve[0:2]=b"\x00\x00"
+for p in range(2,isqrt(10000)+1):
+    if sieve[p]: sieve[p*p::p]=b"\x00"*(((10000-p*p)//p)+1)
+primes=[p for p in range(2,10001) if sieve[p]]
+for n in [1,2,4,97,99991,100000000]+[rng.randint(1,100000000) for _ in range(194)]:
+    k=n; factors=[]
+    for p in primes:
+        if p*p>k: break
+        while k%p==0: factors.append(str(p)); k//=p
+    if k>1: factors.append(str(k))
+    cases.append({"op":"factorise","args":[val(n)],"value":{"factors":factors,"isPrime":n>1 and factors==[str(n)]}})
 print(json.dumps({"seed":57219,"cases":cases},ensure_ascii=True,separators=(",",":")))

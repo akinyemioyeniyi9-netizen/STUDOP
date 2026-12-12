@@ -40,3 +40,8 @@ test('metamorphic rational properties and canonical invariants',()=>{
  for(let i=0;i<400;i++){const a=n('('+rng()+')/'+(Math.abs(rng())+1)),b=n('('+rng()+')/'+(Math.abs(rng())+1));const sum=val(m.arithmetic('+',a,b));assert.deepEqual(sum,val(m.arithmetic('+',b,a)));assert.deepEqual(val(m.arithmetic('-',sum,b)),a);const product=val(m.arithmetic('*',a,b));assert.deepEqual(product,val(m.arithmetic('*',b,a)));if(val(m.compare(b,n(0))).order!==0)assert.deepEqual(val(m.arithmetic('/',product,b)),a);}
  console.log(JSON.stringify({metamorphicCases:400,status:'PASS'}));
 });
+
+test('P05 adversarial API regression — malformed contexts, sparse arrays and parse depth',()=>{
+ invalid(m.evaluate('1',null),'INVALID_CONTEXT');invalid(m.parse('1',[]),'INVALID_CONTEXT');invalid(m.compare(n(1),n(1),null),'INVALID_POLICY');invalid(m.ratioShare(n(1),[,n(1)]),'EXACT_REQUIRED');invalid(m.measure('rectangleArea',[,val(m.quantity(n(1),'cm'))],'cm²'),'QUANTITY_REQUIRED');invalid(m.parse(Array(34).fill('1').join('+')),'RESOURCE_LIMIT');invalid(m.integer('x'.repeat(10000)),'RESOURCE_LIMIT');
+ const parsed=val(m.parse(Array(33).fill('1').join('+')));assert.deepEqual(val(m.evaluate(parsed)),n(33));
+});
