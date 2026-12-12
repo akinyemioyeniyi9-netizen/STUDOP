@@ -10,17 +10,17 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 85
     permissions:
       contents: write
       actions: read
       pages: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE_SHA: fca50ae9811daa26762400993fa35d99c86cf964
-      BUILD_SHA: afe0d69f319e17f2ad147ba58db1493fe1e9bcf5
-      BUILD_RUN: '48931547628'
-      PAGES_BASE: abcd6f9139b733038d5994f5b88e6bbaa54e04e7
+      SOURCE_SHA: 5832f56ce3b4871023891163aad6db21c383d1a8
+      BUILD_SHA: b57b05fa0893100789ab499a27710c75fe2d43f6
+      BUILD_RUN: '48936192177'
+      PAGES_BASE: c18f910150ae91637114e743f967ca1da56e16f9
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -28,8 +28,10 @@ jobs:
       - name: Verify exact source and build gates
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
-          test "$(gh run view 48930846156 --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$SOURCE_SHA success"
-          test "$(gh run view 48930846199 --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$SOURCE_SHA success"
+          for id in 48936007983 48936008048; do
+            gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+            test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$SOURCE_SHA success"
+          done
           gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --exit-status --interval 10
           test "$(gh run view "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$BUILD_SHA success"
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/preview-build" --jq .commit.sha)" = "$BUILD_SHA"
@@ -46,23 +48,19 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$PAGES_BASE"
           git worktree add --detach "$RUNNER_TEMP/pages" FETCH_HEAD
           cd "$RUNNER_TEMP/pages"
-          test ! -e preview
+          test -f preview/index.html && test -f preview/preview-revision.json
+          python3 -c 'import json; assert json.load(open("preview/preview-revision.json"))["source"]=="fca50ae9811daa26762400993fa35d99c86cf964"'
+          git rm -r --quiet preview
           mkdir preview
           cp -a "$RUNNER_TEMP/export/." preview/
           test -f .nojekyll && test -f qualification/sw.js && test -f preview/index.html
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('index.html')
-          s=p.read_text()
-          assert 'Public synthetic hosting fixture only' in s
-          p.write_text(s.replace('</main>','<p><a href="./preview/">Open the StudOp development preview</a></p></main>'))
-          Path('404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not available</title><main><h1>Page not available</h1><p><a href="/STUDOP/preview/">Return to the StudOp development preview</a></p></main></html>')
-          PY
-          git add preview index.html 404.html
+          git add preview
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/preview-build" --jq .commit.sha)" = "$BUILD_SHA"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Deploy approved StudOp engineering preview; preserve synthetic fixture"
-          git diff "$PAGES_BASE" HEAD --exit-code -- qualification .nojekyll
+          git diff "$PAGES_BASE" HEAD --exit-code -- . ':(exclude)preview' ':(exclude)preview/**'
           git push origin HEAD:refs/heads/pages-qualification
           git rev-parse HEAD
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
