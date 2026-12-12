@@ -42,13 +42,13 @@ function singleReduction(before,after){const a=get(n.parse(text(before))),b=get(
  function candidates(t){const out=[];if(t.type==='binary'){if(literal(t.left)&&literal(t.right))out.push({type:'literal',text:'0',replacement:get(n.evaluate(t))});for(const v of candidates(t.left))out.push({...t,left:v});for(const v of candidates(t.right))out.push({...t,right:v});}else if(t.type==='unary'&&!literal(t))for(const v of candidates(t.operand))out.push({...t,operand:v});return out;}
  // Serialize replacement values exactly even when nonterminating.
  function shape(t){if(t.replacement)return JSON.stringify(t.replacement);if(literal(t))return JSON.stringify(get(n.evaluate(t)));if(t.type==='binary')return JSON.stringify([t.operator,shape(t.left),shape(t.right)]);return JSON.stringify([t.operator,shape(t.operand)]);}
- return candidates(a).some(c=>shape(c)===canonical(b));}
+ return canonical(a)!==canonical(b)&&candidates(a).some(c=>shape(c)===canonical(b));}
 function taskExpected(t,id){switch(id){
  case 'M01':return op('*',num(t.value),op('^',num('10'),num(t.power)));
  case 'M02':case 'M05':case 'M07':return num(t.expression);
  case 'M03':return mul(num(t.left),num(t.right));
  case 'M04':return get(n.divideWithRemainder(num(t.dividend),num(t.divisor)));
- case 'M06':return t.kind==='root'?get(n.principalRoot(num(t.value))):get(n.factorise(num(t.value)));
+ case 'M06':require(['root','factors'].includes(t.kind),'INVALID_TASK');return t.kind==='root'?get(n.principalRoot(num(t.value))):get(n.factorise(num(t.value)));
  case 'M08':return fraction(rationalPair(t.fraction));
  case 'M09':return formula(t.operator==='-'?'-':t.operator==='+'?'+':fail('INVALID_OPERATOR'),fraction(rationalPair(t.left)),fraction(rationalPair(t.right)));
  case 'M10':return mul(fraction(rationalPair(t.left)),fraction(rationalPair(t.right)));
@@ -59,7 +59,7 @@ function taskExpected(t,id){switch(id){
  case 'M15':case 'M16':return text(t.expression);
  case 'M17':return text(t.equation);
  case 'M18':return pair(t.point);
- case 'M19':return expectedQuantity(t,t.shape);
+ case 'M19':require(['rectangleArea','rectanglePerimeter','triangleArea','parallelogramArea','trapeziumArea'].includes(t.shape),'INVALID_SHAPE');return expectedQuantity(t,t.shape);
  case 'M20':return get(n.ratioShare(num(t.total),nums(t.weights)));
  case 'M21':return get(n.percentageOf(num(t.percent),num(t.whole)));
  case 'M22':return transform(t);
@@ -111,10 +111,20 @@ function step(t,id,w,expected){require(obj(w),'INVALID_STEP');if(!METHODS[id].tr
   const [a,b]=equationParts(expected),[c,d]=equationParts(w.result),k=text(w.operand),v=num(k),o={'balance-add':'Add','balance-subtract':'Subtract','balance-multiply':'Multiply','balance-divide':'Divide'}[w.operation];
   if(['Multiply','Divide'].includes(o))require(nonzero(v),'NONZERO_BALANCE_OPERAND_REQUIRED');const kAst=get(s.parseSymbolic(k)).ast;
   check(symEqual([o,a,kAst],c,domain(t))&&symEqual([o,b,kAst],d,domain(t))&&get(s.equivalentEquations(expected,w.result,domain(t))).equivalent,'EQUATION_BALANCE_VIOLATION');break;}
- case 'coordinate':case 'ratio-share':case 'percentage-of':case 'transform':case 'probability':case 'statistics':case 'measure':case 'measure-volume':
-  // These are structured result checks only; do not infer reasoning from a
-  // matching answer without an operation-specific intermediate witness.
-  fail('METHOD_WITNESS_NOT_IMPLEMENTED','unsupported');
+ case 'coordinate':check(eq(num(w.horizontal),expected[0])&&eq(num(w.vertical),expected[1])&&answer(t,id,w.result,expected));break;
+ case 'ratio-share':{const weights=nums(t.weights),unit=div(num(t.total),sum(weights));check(eq(num(w.weightTotal),sum(weights))&&eq(num(w.unitShare),unit)&&answer(t,id,w.result,expected));break;}
+ case 'percentage-of':{const fraction=div(num(t.percent),num('100'));check(eq(num(w.multiplier),fraction)&&answer(t,id,w.result,expected));break;}
+ case 'transform':{const point=pair(t.point);if(t.type==='translate'){check(same(pair(w.displacement),pair(t.vector)));}else if(t.type==='reflect'){const i=t.axis==='x'?1:0;check(eq(num(w.signedDistance),sub(point[i],num(t.line))));}else{const c=pair(t.centre);check(same(pair(w.relativePoint),[sub(point[0],c[0]),sub(point[1],c[1])])&&same(pair(w.transformedRelative),[sub(expected[0],c[0]),sub(expected[1],c[1])]));}check(answer(t,id,w.result,expected));break;}
+ case 'probability':check(w.kind===t.kind&&eq(num(w.numerator),num(t.favourable))&&eq(num(w.denominator),num(t.total))&&answer(t,id,w.result,expected));break;
+ case 'statistics':{check(same(nums(w.ordered),expected.ordered)&&eq(num(w.total),sum(expected.ordered))&&eq(num(w.count),num(String(expected.ordered.length)))&&answer(t,id,w.result,expected));break;}
+ case 'measure':case 'measure-volume':{
+  const shape=id==='M23'?'cuboidVolume':t.shape;
+  const units={rectangleArea:'m²',rectanglePerimeter:'m',triangleArea:'m²',parallelogramArea:'m²',trapeziumArea:'m²',cuboidVolume:'m³'};
+  const values=arr(t.dimensions,2,3).map(q=>get(n.convertUnit(quantity(q),'m')).value);
+  check(same(nums(w.metres),values),'UNIT_CONVERSION_VIOLATION');
+  let value;if(shape==='rectanglePerimeter')value=mul(T,add(values[0],values[1]));else if(shape==='triangleArea')value=div(mul(values[0],values[1]),T);else if(shape==='trapeziumArea')value=div(mul(add(values[0],values[1]),values[2]),T);else value=values.reduce(mul,O);
+  check(eq(quantity(w.siResult),get(n.quantity(value,units[shape])))&&w.siResult.unit===units[shape]&&answer(t,id,w.result,expected));break;}
+
  default:fail('UNSUPPORTED_METHOD_OPERATION','unsupported');
  }
  return {operation:w.operation,methodVersion:METHODS[id].version,invariant:METHODS[id].invariant};}

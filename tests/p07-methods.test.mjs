@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {METHODS} from '../packages/math/method-registry.mjs';
+import {assess,assessAnswer,validateStep} from '../packages/math/methods.mjs';
+const yes=(r)=>{assert.equal(r.status,'valid',JSON.stringify(r));return r.value;};
+test('P07 all 25 candidate registry examples and counterexamples',()=>{
+ assert.equal(Object.keys(METHODS).length,25);
+ for(const m of Object.values(METHODS)){const e=m.workedExamples[0],r=assess(e.task,e.answer,e.witness);assert.equal(yes(r.answer).correct,true,m.id);assert.equal(yes(r.reasoning).methodVersion,m.version,m.id);assert.equal(yes(assessAnswer(e.task,m.counterexamples[0].response)).correct,false,m.id);assert.equal(validateStep(e.task,null).status,'ambiguous');assert.equal(validateStep(e.task,{operation:'unknown'}).status,'unsupported');assert.equal(m.publicationStatus,'candidate-unreviewed');}
+});
+test('P07 alternative methods and independent answer/reasoning outcomes',()=>{
+ const t={methodId:'M02',expression:'402-187',left:'402',right:'187'};
+ assert.equal(validateStep(t,{operation:'compensate-subtract',adjustment:'3',adjustedLeft:'405',adjustedRight:'190',result:'215'}).status,'valid');
+ const add={methodId:'M02',expression:'24+36',left:'24',right:'36'};
+ for(const [l,r] of [[['20','4'],['30','6']],[['10','14'],['12','24']]])assert.equal(validateStep(add,{operation:'partition-add',leftParts:l,rightParts:r,result:'60'}).status,'valid');
+ const r=assess(t,'215',{operation:'compensate-subtract',adjustment:'13',adjustedLeft:'402',adjustedRight:'200',result:'215'});assert.equal(yes(r.answer).correct,true);assert.equal(r.reasoning.status,'invalid');
+ const balance={methodId:'M17',equation:'3x+5=20'};
+ assert.equal(validateStep(balance,{operation:'balance-subtract',operand:'5',result:'3x=15'}).status,'valid');
+ assert.equal(validateStep(balance,{operation:'balance-subtract',operand:'5',result:'3x=20'}).status,'invalid');
+ assert.equal(validateStep(balance,{operation:'balance-subtract',operand:'5',result:'x=5'}).status,'invalid');
+ assert.equal(validateStep(balance,{operation:'balance-multiply',operand:'0',result:'0=0'}).status,'invalid');
+ assert.equal(validateStep({methodId:'M17',equation:'x=-2'},{operation:'balance-multiply',operand:'x',result:'x^2=4'}).status,'unsupported');
+ assert.equal(assessAnswer({methodId:'M15',expression:'x/x'},'1').value.correct,false);
+ assert.equal(validateStep({methodId:'M15',expression:'x+x'},{operation:'collect',result:'x+x'}).status,'invalid');
+ assert.equal(validateStep({methodId:'M16',expression:'6x+9'},{operation:'factor',result:'3(2x+3)'}).status,'valid');
+});
+test('P07 domain and malformed input controls',()=>{
+ assert.equal(assessAnswer({methodId:'M04',dividend:'1',divisor:'0'},{quotient:'1',remainder:'0'}).status,'invalid');
+ assert.equal(assessAnswer({methodId:'M19',shape:'triangleArea',dimensions:[{value:'8',unit:'cm'},{value:'3',unit:'cm'}],outputUnit:'cm²'},{value:'12',unit:'cm²'}).status,'invalid');
+ assert.equal(assessAnswer({methodId:'M25',kind:'theoretical',equallyLikely:false,favourable:'1',total:'2'},{kind:'theoretical',value:'1/2'}).status,'unsupported');
+ assert.equal(assessAnswer({methodId:'M24',data:[]},{mean:'0',median:'0',range:'0',modes:[]}).status,'invalid');
+ assert.equal(assessAnswer({methodId:'M20',total:'1',weights:[,'2']},['0','1']).status,'invalid');
+ assert.equal(validateStep({methodId:'M07',expression:'24/6*2'},{operation:'reduce-operation',before:'24/6*2',after:'24/12'}).status,'invalid');
+ assert.equal(assessAnswer(null,'1').status,'invalid');
+ assert.equal(assessAnswer({methodId:'unknown'},'1').status,'unsupported');
+});
