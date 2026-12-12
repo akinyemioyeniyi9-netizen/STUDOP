@@ -1,0 +1,51 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as s from '../packages/math/symbolic.mjs';import {evaluate} from '../packages/math/exact.mjs';
+const v=r=>{assert.equal(r.status,'valid',JSON.stringify(r));return r.value;};
+const n=x=>v(evaluate(String(x)));
+const eq=(a,b,expected=true,d)=>assert.equal(v(s.equivalent(a,b,d)).equivalent,expected,a+' vs '+b);
+const invalid=(r,code,status='invalid')=>assert.deepEqual(r,{status,code});
+test('P06 hand-authored M14–M17 and domain controls',()=>{
+ assert.deepEqual(v(s.substitute('x^2',n(-2))),n(4));assert.deepEqual(v(s.substitute('3x+5',n(-2))),n(-1));
+ eq('3x+2x-4','5x-4');eq('x+x','x^2',false);eq('3(x+2)','3x+6');eq('6x+9','3(2x+3)');
+ eq('x/x','1',false);eq('x/x','1',true,{kind:'real',variable:'x',excluded:['0']});eq('0*(1/x)','0',false);
+ eq('(x-2)/(x-2)','1',false);eq('1/(x-2)','1/(x-2)');eq('x^0','1',false);
+ invalid(s.substitute('x/x',n(0)),'EXCLUDED_VALUE');
+ assert.deepEqual(v(s.solveEquation('3x+5=20')),{kind:'finite',roots:[n(5)]});
+ assert.deepEqual(v(s.solveEquation('x=x')),{kind:'allExcept',excluded:[]});
+ assert.deepEqual(v(s.solveEquation('x=x+1')),{kind:'finite',roots:[]});
+ assert.deepEqual(v(s.solveEquation('x/x=1')),{kind:'allExcept',excluded:[n(0)]});
+ assert.deepEqual(v(s.solveEquation('x^2=4')),{kind:'finite',roots:[n(-2),n(2)]});
+ assert.equal(v(s.equivalentEquations('x=-2','x^2=4')).equivalent,false);
+ assert.equal(v(s.equivalentEquations('3x+5=20','3x=15')).equivalent,true);
+ assert.equal(v(s.equivalentEquations('3x+5=20','3x=20')).equivalent,false);
+ assert.deepEqual(v(s.solveEquation('x^2+1=0')),{kind:'finite',roots:[]});
+ invalid(s.solveEquation('x^2=2'),'IRRATIONAL_ROOTS','unsupported');
+ assert.deepEqual(v(s.solveEquation('x^2/x=0')),{kind:'finite',roots:[]});
+});
+test('P06 bounded input and MathJSON validation',()=>{
+ eq(['Add',['Multiply',3,'x'],['Multiply',2,'x']],'5x');
+ eq(['Divide','x','x'],'1',false);eq(['Multiply',{num:'0.125'},'x'],'x/8');
+ invalid(s.fromMathJSON(['Add',0.1,'x']),'INEXACT_MATHJSON_NUMBER','unsupported');
+ invalid(s.fromMathJSON({num:'x'}),'UNSUPPORTED_ATOM','unsupported');
+ invalid(s.fromMathJSON(['Execute','x']),'UNSUPPORTED_OPERATOR','unsupported');
+ invalid(s.fromMathJSON(['Add','x']),'INVALID_ARITY');
+ invalid(s.parseSymbolic('1/2x'),'AMBIGUOUS_DIVISION','ambiguous');
+ invalid(s.parseSymbolic('1,2x'),'AMBIGUOUS_SEPARATOR','ambiguous');
+ invalid(s.parseSymbolic('1 1/2'),'AMBIGUOUS_ADJACENCY','ambiguous');
+ invalid(s.parseSymbolic('alert(1)'),'UNSUPPORTED_TEXT_TOKEN','unsupported');
+ invalid(s.parseSymbolic('x'.repeat(513)),'INPUT_RESOURCE_LIMIT');
+ invalid(s.analyse('1/(x^2+1)'),'NONLINEAR_DENOMINATOR','unsupported');
+ invalid(s.analyse('x^9'),'POWER_LIMIT','unsupported');
+ invalid(s.analyse('x^8*x'),'POLYNOMIAL_DEGREE_LIMIT','unsupported');
+ invalid(s.analyse('1/(x-x)'),'DIVISION_BY_ZERO');
+ invalid(s.analyse('x',null),'INVALID_DOMAIN');
+ invalid(s.analyse('x',{kind:'complex',variable:'x'}),'UNSUPPORTED_DOMAIN','unsupported');
+ const cyclic=['Negate'];cyclic.push(cyclic);invalid(s.fromMathJSON(cyclic),'AST_RESOURCE_LIMIT');
+ invalid(s.fromMathJSON(['Add',,'x']),'INVALID_AST');
+});
+
+test('P06 adversarial division juxtaposition and explicit domain regression',()=>{
+ for(const input of ['1/-2x','1/2^2x','1/(2)(x+1)','x/-x(x+1)','1/(2)x','1/2*3x'])invalid(s.parseSymbolic(input),'AMBIGUOUS_DIVISION','ambiguous');
+ eq('1/(-2x)','-1/(2x)');eq('(1/2)x','x/2');eq('1/2+3x','3x+1/2');eq('(1/2)*(x+1)','(x+1)/2');
+ invalid(s.analyse('x',{kind:'real',variable:'x',excluded:null}),'INVALID_DOMAIN');
+});
