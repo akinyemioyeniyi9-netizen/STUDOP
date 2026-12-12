@@ -39,7 +39,46 @@ const generators={
  M25:r=>{const n=r(2,12),f=r(1,n-1),z={kind:'theoretical',value:fraction(f,n)};return item({methodId:'M25',kind:'theoretical',equallyLikely:true,favourable:str(f),total:str(n)},z,{operation:'probability',kind:'theoretical',numerator:str(f),denominator:str(n),result:z},'There are '+n+' equally likely outcomes, '+f+' favourable. Find the theoretical probability.',['Check that the outcomes are equally likely.','Count favourable outcomes and all outcomes.','Use favourable divided by total.']);}
 };
 const mcByMethod={M01:['MC01'],M02:['MC02'],M05:['MC03'],M07:['MC04'],M06:['MC05'],M09:['MC06'],M08:['MC07'],M11:['MC08'],M13:['MC09'],M15:['MC10'],M16:['MC11'],M17:['MC12'],M18:['MC13'],M19:['MC14'],M20:['MC15'],M22:['MC16'],M25:['MC17'],M24:['MC18']};
-export const TEMPLATES=freeze(Object.fromEntries(Object.keys(generators).map(id=>[id,{id:'SQE-'+id,version:VERSION,methodId:id,contentVersion:'candidate-0.1.0',prngVersion:PRNG_VERSION,domain:'bounded exact task; see method registry and generated operands',difficulty:'candidate-foundational',constraints:'fixed reviewed-code generator; SMME answer and witness check; 8 attempt maximum',expectedAnswerPolicy:id==='M08'?'reduced positive-denominator fraction':id==='M17'?'isolated variable equation':'exact task-specific representation',accessibilityEquivalent:'plain text prompt and structured numeric/text response',misconceptionCandidates:mcByMethod[id]||[],publicationStatus:'candidate-unreviewed'}])));
+export const TEMPLATES=freeze(Object.fromEntries(Object.keys(generators).map(id=>[id,{id:'SQE-'+id,version:VERSION,methodId:id,contentVersion:'candidate-0.1.0',prngVersion:PRNG_VERSION,domain:'bounded exact task; see method registry and generated operands',difficulty:'candidate-foundational',constraints:'fixed reviewed-code generator; SMME answer and witness check; 8 attempt maximum',expectedAnswerPolicy:id==='M08'?'reduced positive-denominator fraction':id==='M12'?'exact fraction':id==='M15'?'collected polynomial':id==='M16'?'expanded polynomial':id==='M17'?'isolated variable equation':['M19','M23'].includes(id)?'exact value in requested unit':'evaluated exact task-specific representation',accessibilityEquivalent:'plain text prompt and structured numeric/text response',misconceptionCandidates:mcByMethod[id]||[],publicationStatus:'candidate-unreviewed'}])));
 export function generate(methodId,seed){if(typeof methodId!=='string'||!own(TEMPLATES,methodId))return bad('UNKNOWN_TEMPLATE','unsupported');if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)return bad('INVALID_SEED');const r=rng(seed);for(let i=0;i<8;i++){const q=generators[methodId](r);const a=assessAnswer(q.task,q.answer),w=validateStep(q.task,q.witness);if(a.status==='valid'&&a.value.correct&&w.status==='valid'){return valid(freeze({...q,id:'SQE-'+methodId+'-'+VERSION+'-'+seed,seed,attempt:i,template:TEMPLATES[methodId],methodVersion:METHODS[methodId].version}));}}return bad('TEMPLATE_CONSTRAINT_FAILURE');}
 export function verifyQuestion(q){if(!record(q)||!record(q.template)||typeof q.template.methodId!=='string')return bad('INVALID_QUESTION');const r=generate(q.template.methodId,q.seed);if(r.status!=='valid')return r;try{return JSON.stringify(q)===JSON.stringify(r.value)?valid({verified:true}):bad('QUESTION_PROVENANCE_MISMATCH');}catch{return bad('INVALID_QUESTION');}}
-export function assessQuestion(q,response,witness){const check=verifyQuestion(q);if(check.status!=='valid')return check;let answer=assessAnswer(q.task,response);if(answer.status==='valid'&&answer.value.correct){if(q.task.methodId==='M08'&&(typeof response!=='string'||!/^\s*\d+\s*\/\s*[1-9]\d*\s*$/.test(response)||response.replace(/\s/g,'')!==q.answer))answer={status:'valid',value:{...answer.value,correct:false,code:'REDUCED_FRACTION_REQUIRED'}};if(q.task.methodId==='M17'&&(typeof response!=='string'||!/^\s*(?:x\s*=\s*-?\d+|-?\d+\s*=\s*x)\s*$/.test(response)))answer={status:'valid',value:{...answer.value,correct:false,code:'ISOLATED_VARIABLE_REQUIRED'}};}return valid({itemId:q.id,templateVersion:q.template.version,methodVersion:q.methodVersion,answer,reasoning:validateStep(q.task,witness)});}
+
+// Answer equivalence is not the same as completion of the requested answer
+// form. Keep this policy separate from the learner's actual reasoning witness.
+const atom=v=>typeof v==='string'&&v.length<=512&&/^\s*[-−]?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*[1-9]\d*)?\s*$/.test(v);
+const fracForm=v=>typeof v==='string'&&/^\s*[-−]?\d+\s*\/\s*[1-9]\d*\s*$/.test(v);
+function formCode(q,response){
+ const id=q.task.methodId;
+ if(id==='M08')return fracForm(response)&&response.replace(/\s/g,'')===q.answer?null:'REDUCED_FRACTION_REQUIRED';
+ if(id==='M12')return fracForm(response)?null:'EXACT_FRACTION_REQUIRED';
+ if(id==='M15'||id==='M16')return validateStep(q.task,{operation:id==='M15'?'collect':'expand',result:response}).status==='valid'?null:'REQUESTED_ALGEBRAIC_FORM_REQUIRED';
+ if(id==='M17')return typeof response==='string'&&/^\s*(?:x\s*=\s*[-−]?\d+|[-−]?\d+\s*=\s*x)\s*$/.test(response)?null:'ISOLATED_VARIABLE_REQUIRED';
+ if(['M19','M23'].includes(id))return response?.unit===q.task.outputUnit&&atom(response.value)?null:'REQUESTED_UNIT_AND_VALUE_REQUIRED';
+ if(['M18','M20','M22'].includes(id))return Array.isArray(response)&&response.every(atom)?null:'EVALUATED_VALUES_REQUIRED';
+ if(id==='M04')return [response?.quotient,response?.remainder].every(v=>typeof v==='string'&&/^\s*\d+\s*$/.test(v))?null:'INTEGER_QUOTIENT_REMAINDER_REQUIRED';
+ if(id==='M06')return Array.isArray(response?.factors)&&response.factors.every(v=>typeof v==='string'&&/^\s*[1-9]\d*\s*$/.test(v))?null:'INTEGER_FACTORS_REQUIRED';
+ if(id==='M24')return [response?.mean,response?.median,response?.range,...(Array.isArray(response?.modes)?response.modes:[])].every(atom)?null:'EVALUATED_VALUES_REQUIRED';
+ if(id==='M25')return atom(response?.value)?null:'EVALUATED_PROBABILITY_REQUIRED';
+ if(id==='M13')return null;
+ return atom(response)?null:'EVALUATED_VALUE_REQUIRED';
+}
+// A bounded snapshot of a candidate step for engineering evidence. Do not
+// store arbitrary metadata or free-form explanations. No persistent learner state.
+function snapshot(v,depth=0){
+ if(depth>5)return null;
+ if(v===null||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v))return v;
+ if(typeof v==='string')return v.length<=512?v:null;
+ if(Array.isArray(v)&&v.length<=64)return Array.from(v,x=>snapshot(x,depth+1));
+ if(record(v)){const out={};for(const k of ['value','unit','quotient','remainder','factors','isPrime','mean','median','range','modes','kind','places','mode'])if(own(v,k))out[k]=snapshot(v[k],depth+1);return out;}
+ return null;
+}
+export function assessQuestion(q,response,witness){
+ const check=verifyQuestion(q);if(check.status!=='valid')return check;
+ let answer=assessAnswer(q.task,response);const reasoning=validateStep(q.task,witness);
+ if(answer.status==='valid'&&answer.value.correct){const code=formCode(q,response);if(code)answer={status:'valid',value:{...answer.value,correct:false,code}};}
+ const method=METHODS[q.task.methodId];
+ const operation=record(witness)&&method.transformations.includes(witness.operation)?witness.operation:null;
+ const candidate=record(witness)?snapshot(own(witness,'after')?witness.after:witness.result):null;
+ const stepRecord={itemId:q.id,methodId:method.id,methodVersion:method.version,prior:q.task,domain:q.task.domain??(['M14','M15','M16','M17'].includes(method.id)?{kind:'real',variable:'x',excluded:[]}:{kind:'rational',constraints:q.template.constraints}),candidate,operation,status:reasoning.status,reason:reasoning.code??'VERIFIED_BOUNDED_WITNESS',invariant:method.invariant};
+ return valid({itemId:q.id,templateVersion:q.template.version,methodVersion:q.methodVersion,answer,reasoning,stepRecord});
+}

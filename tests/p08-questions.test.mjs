@@ -46,3 +46,9 @@ test('P08 explicit progressive hints, tamper rejection and assistance separation
  assert.equal(requestHint(q,{...state,events:[{itemId:q.id,sequence:2,stage:'worked-solution',assisted:true}]}).status,'invalid');
  assert.equal(requestHint(yes(generate('M09',43)),state).status,'invalid');
 });
+
+test('P08 distinguish exact equivalence from requested final form and retain step provenance',()=>{
+ const cases=[['M01',q=>q.task.value+'*10^'+q.task.power],['M02',q=>q.task.expression],['M12',q=>q.task.decimal],['M15',q=>q.task.expression],['M16',q=>q.task.expression],['M17',q=>q.task.equation],['M19',q=>q.witness.siResult],['M23',q=>q.witness.siResult]];
+ for(const [id,response] of cases){const q=yes(generate(id,42));const r=yes(assessQuestion(q,response(q),q.witness));assert.equal(yes(r.answer).correct,false,id);assert.equal(r.reasoning.status,'valid',id);assert.equal(r.stepRecord.methodVersion,q.methodVersion);assert.equal(r.stepRecord.itemId,q.id);assert.equal(r.stepRecord.status,'valid');assert.ok(r.stepRecord.invariant);assert.deepEqual(r.stepRecord.prior,q.task);}
+ const q=yes(generate('M17',42));const r=yes(assessQuestion(q,q.answer,{...q.witness,result:q.task.equation}));assert.equal(yes(r.answer).correct,true);assert.equal(r.reasoning.status,'invalid');assert.equal(r.stepRecord.status,'invalid');assert.equal(r.stepRecord.reason,r.reasoning.code);
+});
