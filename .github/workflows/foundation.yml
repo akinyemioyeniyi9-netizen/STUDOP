@@ -1,0 +1,60 @@
+name: P01 foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: foundation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.11.0
+      - name: Generate candidate lock only if absent
+        run: |
+          if [ ! -f pnpm-lock.yaml ]; then
+            pnpm install --lockfile-only --no-frozen-lockfile
+            echo 'LOCK_PENDING=true' >> "$GITHUB_ENV"
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: test -s apps/web/out/index.html
+      - name: Audit dependencies
+        run: |
+          mkdir -p evidence-ci
+          pnpm audit --json > evidence-ci/audit.json
+      - name: Licence inventory
+        if: always()
+        run: |
+          mkdir -p evidence-ci
+          pnpm licenses list --json > evidence-ci/licenses.json
+      - name: Generate CycloneDX SBOM
+        if: always()
+        run: |
+          mkdir -p evidence-ci
+          pnpm list -r --depth Infinity --json > evidence-ci/dependencies.json
+          node scripts/sbom.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: foundation-evidence
+          path: |
+            pnpm-lock.yaml
+            evidence-ci/
+          retention-days: 7
+      - name: Require committed lock
+        if: always()
+        run: test "${LOCK_PENDING:-false}" = false
