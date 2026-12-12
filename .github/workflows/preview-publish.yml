@@ -17,10 +17,10 @@ jobs:
       pages: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE_SHA: f8c16300f96aecb4dc9092f82a674df0dfd153c2
-      BUILD_SHA: 81e1a0543dc401e10a04cc951992d4d29a6ac54b
-      BUILD_RUN: '48999790043'
-      PAGES_BASE: c18f910150ae91637114e743f967ca1da56e16f9
+      SOURCE_SHA: 072061d4a070163c604d378843d8b147a3456bd8
+      BUILD_SHA: 7f301615e7fb51fa94340f9ad163cfa7ba75ffd2
+      BUILD_RUN: '49033133472'
+      PAGES_BASE: 4e5d77a93aa84433fd53eaf0861c741e233f95a8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -28,7 +28,7 @@ jobs:
       - name: Verify exact source and build gates
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
-          for id in 48999732894 48999732984; do
+          for id in 49032793648 49032793631; do
             gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
             test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$SOURCE_SHA success"
           done
@@ -49,7 +49,7 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/pages" FETCH_HEAD
           cd "$RUNNER_TEMP/pages"
           test -f preview/index.html && test -f preview/preview-revision.json
-          python3 -c 'import json; assert json.load(open("preview/preview-revision.json"))["source"]=="fca50ae9811daa26762400993fa35d99c86cf964"'
+          python3 -c 'import json; assert json.load(open("preview/preview-revision.json"))["source"]=="f8c16300f96aecb4dc9092f82a674df0dfd153c2"'
           git rm -r --quiet preview
           mkdir preview
           cp -a "$RUNNER_TEMP/export/." preview/
