@@ -1,0 +1,2 @@
+# P08 candidate question engine
+STD-005 P08, FR-010–012, IX-014/015, Q04/Q05. Stacked preparation on P07 exact head; do not merge before P07 accepted on main. 25 fixed-code deterministic seeded templates, xorshift32-v1, bounded rejection, exact method witness and answer checks, immutable provenance and no arbitrary executable templates. Candidate difficulty, constraints and question wording require independent review. No published content, student data or UI activation. Misconception and hint verification follows in this PR.
