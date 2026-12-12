@@ -3,6 +3,7 @@ import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,Direc
 import {loadDecorativeAssets} from './p10-assets.mjs';
 import {PROFILES,renderSize} from '../../packages/visualisation/presentation.mjs';
 export const liveEngineCount=()=>EngineStore.Instances.length;
+async function bounded(promise,ms,code){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(code)),ms);})]);}finally{clearTimeout(timer);}}
 export async function createPremiumView(canvas,backend,profile,onLost){
  const settings=PROFILES[profile];let engine,scene,disposed=false,losing=false,gl=null,lossObserver;
  const loss=()=>{if(!disposed&&!losing){losing=true;onLost();}};
@@ -11,7 +12,14 @@ export async function createPremiumView(canvas,backend,profile,onLost){
  try{
   if(backend==='webgpu'){
    if(!navigator.gpu)return {status:'unsupported',code:'WEBGPU_UNAVAILABLE'};
-   engine=new WebGPUEngine(canvas,{antialias:settings.antialias,enableAllFeatures:false});await engine.initAsync();
+   // Application owns fallback/rebuild; prevent competing Babylon automatic restoration.
+   const adapter=await bounded(navigator.gpu.requestAdapter(),10000,'WEBGPU_ADAPTER_TIMEOUT');
+   if(!adapter)return {status:'unsupported',code:'WEBGPU_ADAPTER_UNAVAILABLE'};
+   console.info('WEBGPU_ADAPTER',JSON.stringify({vendor:adapter.info?.vendor,architecture:adapter.info?.architecture,device:adapter.info?.device,description:adapter.info?.description,isFallbackAdapter:adapter.info?.isFallbackAdapter}));
+   engine=new WebGPUEngine(canvas,{antialias:settings.antialias,enableAllFeatures:false,doNotHandleContextLost:true});
+   const pending=engine.initAsync();let timedOut=false;
+   try{await bounded(pending,15000,'WEBGPU_INIT_TIMEOUT');}catch(e){timedOut=true;void pending.then(()=>{try{engine._device?.destroy();engine.dispose();}catch{}},()=>{});throw e;}
+   if(!timedOut&&engine._device){const device=engine._device;void device.lost.then(info=>{if(!disposed){console.warn('WEBGPU_LOST',info.reason,info.message);loss();}}).catch(e=>console.warn('WEBGPU_LOSS_MONITOR',String(e)));}
   }else if(backend==='webgl2'){
    gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:settings.antialias,stencil:true});
    if(!gl)return {status:'unsupported',code:'WEBGL2_UNAVAILABLE'};
@@ -49,6 +57,6 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   const resizeHandler=()=>{if(current)apply(current.g,current.view,current.step);};
   window.addEventListener('resize',resizeHandler);
   const dispose=()=>{window.removeEventListener('resize',resizeHandler);cleanup();};
-  return {status:'valid',apply,evidence,benchmark,dispose,ready:()=>scene.whenReadyAsync(),loseWebGL:()=>{const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true;}};
+  return {status:'valid',apply,evidence,benchmark,dispose,ready:()=>bounded(scene.whenReadyAsync(),15000,'GRAPHICS_READY_TIMEOUT'),loseWebGL:()=>{const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true;}};
  }catch(e){cleanup();return {status:'unsupported',code:'GRAPHICS_INITIALISATION_FAILED',reason:String(e)};}
 }

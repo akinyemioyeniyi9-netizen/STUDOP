@@ -41,11 +41,12 @@ async function startGraphics(override){
   if(ticket!==request||state.id!=='cuboid')return;
   if(backend==='semantic'){stopGPU('3D unavailable. Use the equivalent semantic diagram.');return;}
   const previous=$('canvas'),canvas=previous.cloneNode(false);previous.replaceWith(canvas);canvas.hidden=false;
-  let candidate=null;const lost=()=>{if(ticket===request&&(view===candidate||view===null))stopGPU('Graphics context lost. Exact state retained; semantic diagram active. Enable 3D to rebuild.');};
+  let candidate=null,initialisationLost=false;const lost=()=>{if(ticket!==request)return;if(candidate&&view===candidate)stopGPU('Graphics context lost. Exact state retained; semantic diagram active. Enable 3D to rebuild.');else initialisationLost=true;};
   try{candidate=await module.createPremiumView(canvas,backend,profile,lost);
    if(ticket!==request||state.id!=='cuboid'){candidate.dispose?.();return;}
-   if(candidate.status!=='valid'){console.info('Backend unavailable:',backend,candidate.code,candidate.reason??'');continue;}
+   if(candidate.status!=='valid'){console.info('Backend unavailable:',backend,candidate.code,candidate.reason??'');continue;}if(initialisationLost){candidate.dispose();console.info('Backend unavailable:',backend,'CONTEXT_LOST_DURING_INIT');continue;}
    candidate.apply(outputs(state).value.geometry,state.camera,animation.step);await candidate.ready();
+   if(initialisationLost){candidate.dispose();console.info('Backend unavailable:',backend,'CONTEXT_LOST_BEFORE_READY');continue;}
    if(ticket!==request||state.id!=='cuboid'){candidate.dispose();return;}
    view=candidate;activeProfile=profile;activeBackend=backend;canvas.inert=true;canvas.tabIndex=-1;canvas.hidden=false;$('camera-controls').hidden=false;$('enable-gpu').disabled=false;$('gpu-status').textContent=backend+' · '+profile+' — exact results independent of graphics.';renderLayers();if(pref.profile==='Auto')setTimeout(()=>{if(ticket===request)autoAdapt();},2000);return;
   }catch(e){console.info('Graphics setup failed:',backend,String(e));try{candidate?.dispose?.();}catch{}}
