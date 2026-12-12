@@ -1,11 +1,11 @@
 // SVE: authoritative, bounded mathematical state; no DOM, GPU or pixel dependencies.
-import {evaluate,arithmetic,compare,quantity,measure} from '../math/exact.mjs';
+import {evaluate,arithmetic,quantity,measure} from '../math/exact.mjs';
 import {solveEquation} from '../math/symbolic.mjs';
 import {validateStep} from '../math/methods.mjs';
 export const VERSION='0.1.0';
 const freeze=v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v)){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 const field=(label,min,max,initial,unit='')=>({label,min,max,initial,unit});
-const scene=(id,objective,methodId,fields,geometry,labels)=>({id,version:VERSION,objective,methodId,fields,geometry,labels,permittedIntents:['set','undo','reset'],domain:'bounded integer parameters; exact rational outputs',cameraBounds:{orbit:[-180,180],elevation:[15,85],zoom:[1,3]},visualQuality:'candidate-reference',accessibleEquivalent:'named numeric fields, keyboard-adjustable sliders, text exact results and semantic SVG; GPU not required',publicationStatus:'candidate-unreviewed'});
+const scene=(id,objective,methodId,fields,geometry,labels)=>({id,version:VERSION,objective,methodId,fields,geometry,labels,permittedIntents:['set','undo','reset',...(id==='transform'?['point']:id==='balance'?['balance']:id==='cuboid'?['camera']:[])],domain:'bounded integer parameters; exact rational outputs',cameraBounds:{orbit:[-180,180],elevation:[15,85],zoom:[1,3]},visualQuality:'candidate-reference',accessibleEquivalent:'named numeric fields, keyboard-adjustable sliders, text exact results and semantic SVG; GPU not required',publicationStatus:'candidate-unreviewed'});
 export const SCENES=freeze({
  fraction:scene('fraction','Add fractions using equal-sized units','M09',{n1:field('First numerator',0,6,2),d1:field('First denominator',1,6,3),n2:field('Second numerator',0,6,1),d2:field('Second denominator',1,6,4)},'equal-width fraction strips','Common denominator, equivalent fractions and exact sum'),
  balance:scene('balance','Preserve equality by applying the same operation on both sides','M17',{a:field('Coefficient of x',1,8,3),b:field('Left constant',-12,12,5),c:field('Right constant',-24,36,20)},'labelled equal-value balance model','Equation, solution and side values'),
@@ -28,7 +28,7 @@ const initial=id=>Object.fromEntries(Object.entries(SCENES[id].fields).map(([k,f
 const equation=b=>b.a+'*x'+(b.b.startsWith('-')?b.b:'+'+b.b)+'='+b.c;
 const originalBalance=p=>({a:String(p.a),b:String(p.b),c:String(p.c)});
 function boundedRational(s){require(typeof s==='string'&&s.length<=40&&/^-?\d+(?:\/[1-9]\d*)?$/.test(s),'INVALID_BALANCE_VALUE');const v=num(s);require(str(v)===s,'NONCANONICAL_BALANCE_VALUE');require(Math.abs(number(v))<=10000&&BigInt(v.kind==='Rational'?v.denominator:'1')<=10000n,'BALANCE_RESOURCE_LIMIT');return v;}
-function balanceState(p,b){require(exactKeys(b,['a','b','c']),'INVALID_BALANCE');const [a,c,d]=['a','b','c'].map(k=>boundedRational(b[k]));require(number(a)>0,'NONPOSITIVE_COEFFICIENT');const solution=get(solveEquation(equation(b)));const expected=get(solveEquation(equation(originalBalance(p))));require(solution.kind==='finite'&&solution.roots.length===1&&expected.kind==='finite'&&str(solution.roots[0])===str(expected.roots[0]),'BALANCE_SOLUTION_CHANGED');return {...b};}
+function balanceState(p,b){require(exactKeys(b,['a','b','c']),'INVALID_BALANCE');const [a]=['a','b','c'].map(k=>boundedRational(b[k]));require(number(a)>0,'NONPOSITIVE_COEFFICIENT');const solution=get(solveEquation(equation(b)));const expected=get(solveEquation(equation(originalBalance(p))));require(solution.kind==='finite'&&solution.roots.length===1&&expected.kind==='finite'&&str(solution.roots[0])===str(expected.roots[0]),'BALANCE_SOLUTION_CHANGED');return {...b};}
 function snapshot(id,p,b){const params=parameters(id,p);return {params,balance:id==='balance'?balanceState(params,b??originalBalance(params)):null};}
 const validState=new WeakSet();
 function make(id,p,b,history,camera){const s=freeze({id,version:VERSION,...snapshot(id,p,b),history:[...history],camera:{...camera}});validState.add(s);return s;}
