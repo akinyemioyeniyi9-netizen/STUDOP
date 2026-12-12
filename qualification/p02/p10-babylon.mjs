@@ -1,5 +1,6 @@
 // P10 PBR procedural cuboid. No mathematical quantities derived from meshes.
-import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,ShadowGenerator,EngineStore,Color3,Color4} from '@babylonjs/core';
+import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,ShadowGenerator,EngineStore,Mesh,VertexData,RawTexture,Texture,Color3,Color4} from '@babylonjs/core';
+import {loadDecorativeAssets} from './p10-assets.mjs';
 import {PROFILES,renderSize} from '../../packages/visualisation/presentation.mjs';
 export const liveEngineCount=()=>EngineStore.Instances.length;
 export async function createPremiumView(canvas,backend,profile,onLost){
@@ -24,8 +25,10 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   camera.minZ=.1;camera.maxZ=100;
   const fill=new HemisphericLight('ambient',new Vector3(0,1,.3),scene);fill.intensity=.85;fill.groundColor=new Color3(.45,.39,.42);
   const key=new DirectionalLight('key',new Vector3(-.6,-1,.45),scene);key.position.set(8,14,-10);key.intensity=2.4;
-  const floor=MeshBuilder.CreateGround('floor',{width:24,height:24,subdivisions:1},scene);floor.position.y=-.025;floor.receiveShadows=true;
-  const base=new PBRMaterial('warm-matte-floor',scene);base.albedoColor=new Color3(.86,.81,.73);base.metallic=0;base.roughness=.9;floor.material=base;
+  let floor,assetEvidence={status:'procedural-fallback',reason:'Lite profile skips decorative assets'},texture=null;
+  const base=new PBRMaterial('warm-matte-floor',scene);base.albedoColor=new Color3(.86,.81,.73);base.metallic=0;base.roughness=.9;base.backFaceCulling=false;
+  if(profile!=='Lite'){try{const assets=await loadDecorativeAssets();const data=new VertexData();Object.assign(data,assets.geometry);floor=new Mesh('verified-glb-floor',scene);data.applyToMesh(floor);texture=RawTexture.CreateRGBATexture(assets.texture.pixels,64,64,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);texture.gammaSpace=false;texture.uScale=4;texture.vScale=4;base.albedoTexture=texture;assetEvidence={status:'verified',manifest:assets.manifest};}catch(e){floor?.dispose();floor=null;texture?.dispose();texture=null;base.albedoTexture=null;assetEvidence={status:'procedural-fallback',reason:String(e)};}}
+  floor??=MeshBuilder.CreateGround('floor',{width:24,height:24,subdivisions:1},scene);floor.position.y=-.025;floor.receiveShadows=true;floor.material=base;
   const wine=new PBRMaterial('academic-wine',scene);wine.albedoColor=new Color3(.478,.055,.18);wine.metallic=0;wine.roughness=.32;
   const uncounted=new PBRMaterial('uncounted-layer',scene);uncounted.albedoColor=new Color3(.72,.65,.67);uncounted.metallic=0;uncounted.roughness=.74;
   // One indexed box per layer; at most 8. Reuse across updates, not per-frame allocation.
@@ -38,7 +41,7 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   }
   const evidence=async()=>{if(disposed||losing||!current)return null;scene.render();const w=engine.getRenderWidth(),h=engine.getRenderHeight();const raw=await engine.readPixels(0,0,w,h,true,true);const p=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);let nonBackground=0,hash=2166136261;for(let i=0;i+3<p.length;i+=4){if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])nonBackground++;for(let k=0;k<4;k++)hash=Math.imul(hash^p[i+k],16777619)>>>0;}
    const visible=layers.filter(m=>m.isEnabled()&&m.isVisible),bounds=visible.map(m=>m.getBoundingInfo().boundingBox);const size=['x','y','z'].map(k=>Math.max(...bounds.map(b=>b.maximumWorld[k]))-Math.min(...bounds.map(b=>b.minimumWorld[k])));
-   return {backend,profile,size,vertices:visible.reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:visible.length,uniqueLayerGeometries:new Set(visible.map(m=>m.geometry)).size,layerSizes:bounds.map(b=>b.extendSizeWorld.scale(2).asArray()),highlighted:visible.filter(m=>m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
+   return {backend,profile,size,vertices:visible.reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:visible.length,uniqueLayerGeometries:new Set(visible.map(m=>m.geometry)).size,layerSizes:bounds.map(b=>b.extendSizeWorld.scale(2).asArray()),highlighted:visible.filter(m=>m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',decorativeAssets:{...assetEvidence,meshVertices:floor.getTotalVertices(),meshIndices:floor.getTotalIndices(),textureReady:texture?.isReady()??false,textureSize:texture?[texture.getSize().width,texture.getSize().height]:null},shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
   async function benchmark(frames=30){const durations=[],intervals=[];let last=null;for(let i=0;i<frames;i++){const timestamp=await new Promise(r=>requestAnimationFrame(r));if(last!==null)intervals.push(timestamp-last);last=timestamp;if(disposed||losing)break;const start=performance.now();scene.render();await engine.readPixels(0,0,1,1,true,true);durations.push(Math.max(.001,performance.now()-start));}return {durations,intervals};}
   const resizeHandler=()=>{if(current)apply(current.g,current.view,current.step);};
   window.addEventListener('resize',resizeHandler);
