@@ -1,0 +1,10 @@
+# P02 technology interoperability and feasibility qualification
+Base P01 merged 4097f6a; main run 48912990051 passed. Scope STD-005 P02 and STD-003 Q01-Q03,Q06-Q10,Q14; NFR-001,004-007,010,013. D-HOST-01 supersedes Cloudflare candidate with GitHub Pages during development. No deployment from this branch. Synthetic fixtures only, no private content, credentials or learner data.
+- Q02: Python Fraction and Decimal independent fixtures (512 seeded + 5 boundary rational cases, 6 half-even decimal cases); bounded arithmetic only.
+- Q03: narrow linear equation and cancellation guards, CortexJS evaluation; additional method/domain fixtures and independent symbolic oracle outstanding.
+- Q06: MathLive input, MathJSON, CortexJS calculation, MathJax rendering, invalid input, axe automated report. Manual keyboard and screen reader pending.
+- Q07: Babylon actual engine initialization and scene rendering, cuboid dimensions/state and SVG alternative; browser software capability explicitly not physical-device validation. Context-loss and pixel validation pending.
+- Q09: Workbox precache, service worker control, IndexedDB transaction, offline reload and readback. Quota, migration, update, withdrawal and recovery remain pending.
+- Q10: local project-path simulation only; live HTTPS Pages preview requires separate approved public-safe fixture and repository Pages configuration. No confidential preview on Pages. Do not deploy unqualified content.
+- Q14: provider terms, capacity, budget and failure-mode exercise pending. No paid services authorised.
+Candidate dependency versions selected by npm registry during first CI bootstrap, exact package manifest/lock retained in artifact, then must be reviewed and committed before immutable rerun. Candidate packages isolated from product workspace; no adoption by installation alone. Licence and security review required before distribution. Browser failures/unsupported results not counted as passes; no fabricated capability claims. All qualification gates remain pending evidence until actual logs reviewed.

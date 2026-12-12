@@ -1,0 +1,9 @@
+mathlive
+@cortex-js/compute-engine
+mathjax@3.2.2
+@babylonjs/core
+decimal.js
+workbox-build
+esbuild
+playwright
+@axe-core/playwright

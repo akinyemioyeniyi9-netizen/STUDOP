@@ -1,0 +1,73 @@
+name: P02 qualification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: qualification/p02
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - name: Install reviewed candidate lock
+        run: |
+          mkdir -p evidence
+          git ls-files --error-unmatch package-lock.json
+          echo '844b2736d552ff19fff044963db79fb2bc0bfabd6c395aafdc5202c428e80e5d  package-lock.json' | sha256sum --check
+          cp package.json evidence/candidate-package.json
+          cp package-lock.json evidence/candidate-lock.json
+          npm ci --ignore-scripts
+          npm ls --all --json > evidence/dependencies.json
+          node --version > evidence/environment.txt
+          uname -a >> evidence/environment.txt
+      - name: Candidate licence inventory and original notices
+        run: node licences.mjs
+      - name: Independent arithmetic oracle and symbolic probes
+        run: |
+          python3 oracle.py
+          set -o pipefail
+          npm test | tee evidence/arithmetic.log
+      - name: Build synthetic static fixture and Workbox service worker
+        run: npm run build
+      - name: Capacity boundary and synthetic provider failure exercise
+        run: node capacity.mjs
+      - name: Install browser engines
+        run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Genuine browser runtime probes
+        run: npm run browser
+      - name: Live GitHub Pages public synthetic hosting probe
+        if: success()
+        run: node hosted.mjs
+      - name: Candidate vulnerability audit
+        if: always()
+        run: |
+          mkdir -p evidence
+          set +e
+          npm audit --json > evidence/audit.json
+          code=$?
+          node -e 'const a=require("./evidence/audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities}))'
+          exit "$code"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p02-qualification-evidence
+          path: qualification/p02/evidence/
+          retention-days: 7
+      - name: Require committed candidate lock
+        if: always()
+        run: |
+          git ls-files --error-unmatch package-lock.json
+          git diff --exit-code -- package.json package-lock.json
