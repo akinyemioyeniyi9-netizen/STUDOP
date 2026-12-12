@@ -1,6 +1,7 @@
 // P10 PBR procedural cuboid. No mathematical quantities derived from meshes.
-import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,ShadowGenerator,Color3,Color4} from '@babylonjs/core';
+import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,ShadowGenerator,EngineStore,Color3,Color4} from '@babylonjs/core';
 import {PROFILES,renderSize} from '../../packages/visualisation/presentation.mjs';
+export const liveEngineCount=()=>EngineStore.Instances.length;
 export async function createPremiumView(canvas,backend,profile,onLost){
  const settings=PROFILES[profile];let engine,scene,disposed=false,losing=false,gl=null,lossObserver;
  const loss=()=>{if(!disposed&&!losing){losing=true;onLost();}};
@@ -27,17 +28,17 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   const base=new PBRMaterial('warm-matte-floor',scene);base.albedoColor=new Color3(.86,.81,.73);base.metallic=0;base.roughness=.9;floor.material=base;
   const wine=new PBRMaterial('academic-wine',scene);wine.albedoColor=new Color3(.478,.055,.18);wine.metallic=0;wine.roughness=.32;
   const uncounted=new PBRMaterial('uncounted-layer',scene);uncounted.albedoColor=new Color3(.72,.65,.67);uncounted.metallic=0;uncounted.roughness=.74;
-  const outline=MeshBuilder.CreateBox('exact-bounds',{size:1},scene);outline.isVisible=false;
   // One indexed box per layer; at most 8. Reuse across updates, not per-frame allocation.
   const layers=[];for(let i=0;i<8;i++){const m=i===0?MeshBuilder.CreateBox('layer-0',{size:1},scene):layers[0].clone('layer-'+i);m.material=wine;m.enableEdgesRendering();m.edgesWidth=2;m.edgesColor=new Color4(.16,.07,.10,1);m.setEnabled(false);layers.push(m);}
   let shadow=null;if(settings.shadowSize){shadow=new ShadowGenerator(settings.shadowSize,key);shadow.usePercentageCloserFiltering=true;shadow.bias=.0005;shadow.normalBias=.02;for(const m of layers)shadow.addShadowCaster(m);}
   let current=null;
   function resize(){const rect=canvas.getBoundingClientRect();const s=renderSize(Math.max(1,rect.width),Math.max(1,rect.width*9/16),window.devicePixelRatio||1,profile).value;if(canvas.width!==s.width||canvas.height!==s.height)engine.setSize(s.width,s.height,true);}
-  function apply(g,view,step=g.depth){if(disposed||losing)return;current={g:{...g},view:{...view},step};resize();outline.scaling.set(g.width,g.height,g.depth);outline.position.y=g.height/2;outline.computeWorldMatrix(true);for(let i=0;i<layers.length;i++){const m=layers[i];m.setEnabled(i<g.depth);if(i>=g.depth)continue;m.scaling.set(g.width,g.height,1);m.position.set(0,g.height/2,i-(g.depth-1)/2);m.material=i<step?wine:uncounted;m.computeWorldMatrix(true);}
+  function apply(g,view,step=g.depth){if(disposed||losing)return;current={g:{...g},view:{...view},step};resize();for(let i=0;i<layers.length;i++){const m=layers[i];m.setEnabled(i<g.depth);if(i>=g.depth)continue;m.scaling.set(g.width,g.height,1);m.position.set(0,g.height/2,i-(g.depth-1)/2);m.material=i<step?wine:uncounted;m.computeWorldMatrix(true);}
    camera.target.set(0,g.height/2,0);camera.alpha=view.orbit*Math.PI/180;camera.beta=(90-view.elevation)*Math.PI/180;camera.radius=Math.max(10,Math.hypot(g.width,g.height,g.depth)*2.2)/view.zoom;scene.render();
   }
   const evidence=async()=>{if(disposed||losing||!current)return null;scene.render();const w=engine.getRenderWidth(),h=engine.getRenderHeight();const raw=await engine.readPixels(0,0,w,h,true,true);const p=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);let nonBackground=0,hash=2166136261;for(let i=0;i+3<p.length;i+=4){if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])nonBackground++;for(let k=0;k<4;k++)hash=Math.imul(hash^p[i+k],16777619)>>>0;}
-   return {backend,profile,size:outline.getBoundingInfo().boundingBox.extendSizeWorld.scale(2).asArray(),vertices:layers.filter(m=>m.isEnabled()).reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:layers.filter(m=>m.isEnabled()).length,highlighted:layers.filter(m=>m.isEnabled()&&m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
+   const visible=layers.filter(m=>m.isEnabled()&&m.isVisible),bounds=visible.map(m=>m.getBoundingInfo().boundingBox);const size=['x','y','z'].map(k=>Math.max(...bounds.map(b=>b.maximumWorld[k]))-Math.min(...bounds.map(b=>b.minimumWorld[k])));
+   return {backend,profile,size,vertices:visible.reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:visible.length,uniqueLayerGeometries:new Set(visible.map(m=>m.geometry)).size,layerSizes:bounds.map(b=>b.extendSizeWorld.scale(2).asArray()),highlighted:visible.filter(m=>m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
   async function benchmark(frames=30){const durations=[],intervals=[];let last=null;for(let i=0;i<frames;i++){const timestamp=await new Promise(r=>requestAnimationFrame(r));if(last!==null)intervals.push(timestamp-last);last=timestamp;if(disposed||losing)break;const start=performance.now();scene.render();await engine.readPixels(0,0,1,1,true,true);durations.push(Math.max(.001,performance.now()-start));}return {durations,intervals};}
   const resizeHandler=()=>{if(current)apply(current.g,current.view,current.step);};
   window.addEventListener('resize',resizeHandler);

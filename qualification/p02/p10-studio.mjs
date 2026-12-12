@@ -2,7 +2,7 @@ import {SCENES,createScene,dispatch,outputs} from '../../packages/visualisation/
 import {renderSVG,pointFromPointer} from '../../packages/visualisation/svg.mjs';
 import {PROFILES,DEFAULT_PREFERENCES,preferences,chooseProfile,backendOrder,layerEvidence,playback,playIntent,downgrade} from '../../packages/visualisation/presentation.mjs';
 const $=id=>document.getElementById(id),svg=$('visual'),controls=$('controls'),select=$('scene-select');
-let state,view=null,request=0,drag=false,animation=null,timer=null,activeProfile=null,activeBackend=null;const fields=new Map();
+let state,view=null,request=0,drag=false,animation=null,timer=null,activeProfile=null,activeBackend=null,loadedModule=null;const fields=new Map();
 const prefKey='studop-p10-graphics-candidate',media=matchMedia('(prefers-reduced-motion: reduce)');
 let pref=DEFAULT_PREFERENCES,storageOK=true;
 try{const raw=localStorage.getItem(prefKey);if(raw){const p=preferences(JSON.parse(raw));if(p.status==='valid')pref=p.value;else storageOK=false;}}catch{storageOK=false;}
@@ -35,12 +35,12 @@ async function startGraphics(override){
  activeProfile=null;activeBackend=null;$('enable-gpu').disabled=true;$('camera-controls').hidden=true;$('gpu-status').textContent='Checking graphics capability.';
  const profile=override||chooseProfile(pref,{width:innerWidth}).value.name,requested=$('backend').value,order=backendOrder(profile,requested);
  if(order[0]==='semantic'){stopGPU('Accessible profile: exact semantic diagram active.');return;}
- let module;try{module=await import('./p10-babylon.mjs');}catch(e){if(ticket===request)stopGPU('3D module unavailable. Use the equivalent semantic diagram.');return;}
+ let module;try{module=await import('./p10-babylon.mjs');loadedModule=module;}catch(e){if(ticket===request)stopGPU('3D module unavailable. Use the equivalent semantic diagram.');return;}
  for(const backend of order){
   if(ticket!==request||state.id!=='cuboid')return;
   if(backend==='semantic'){stopGPU('3D unavailable. Use the equivalent semantic diagram.');return;}
   const previous=$('canvas'),canvas=previous.cloneNode(false);previous.replaceWith(canvas);canvas.hidden=false;
-  let candidate=null;const lost=()=>{if(ticket===request&&view===candidate)stopGPU('Graphics context lost. Exact state retained; semantic diagram active. Enable 3D to rebuild.');};
+  let candidate=null;const lost=()=>{if(ticket===request&&(view===candidate||view===null))stopGPU('Graphics context lost. Exact state retained; semantic diagram active. Enable 3D to rebuild.');};
   try{candidate=await module.createPremiumView(canvas,backend,profile,lost);
    if(ticket!==request||state.id!=='cuboid'){candidate.dispose?.();return;}
    if(candidate.status!=='valid'){console.info('Backend unavailable:',backend,candidate.code,candidate.reason??'');continue;}
@@ -58,7 +58,7 @@ media.addEventListener('change',()=>{prefsUI();if(reduced())animationAction('pau
 for(const [id,intent] of [['play','play'],['pause','pause'],['previous-layer','back'],['next-layer','step'],['replay','replay']])$(id).addEventListener('click',()=>animationAction(intent));
 $('disable-gpu').addEventListener('click',()=>stopGPU());for(const k of ['orbit','elevation','zoom'])$(k).addEventListener('input',()=>action({type:'camera',orbit:Number($('orbit').value),elevation:Number($('elevation').value),zoom:Number($('zoom').value)}));
 window.addEventListener('pagehide',()=>{clearTimer();stopGPU();});prefsUI();open('fraction');select.disabled=false;
-window.sveProbe={snapshot:()=>({state,outputs:outputs(state).value,animation,profile:activeProfile,backend:activeBackend,preferences:pref}),gpuEvidence:()=>view?.evidence()??null,loseWebGL:()=>view?.loseWebGL()??false,benchmark:async()=>{if(!view)return null;const current=view,profile=activeProfile;const timings=await current.benchmark(31);return {...timings,profile,suggested:downgrade(profile,timings.intervals)};}};
+window.sveProbe={snapshot:()=>({state,outputs:outputs(state).value,animation,profile:activeProfile,backend:activeBackend,preferences:pref}),gpuEvidence:()=>view?.evidence()??null,liveEngines:()=>loadedModule?.liveEngineCount()??0,loseWebGL:()=>view?.loseWebGL()??false,benchmark:async()=>{if(!view)return null;const current=view,profile=activeProfile;const timings=await current.benchmark(31);return {...timings,profile,suggested:downgrade(profile,timings.intervals)};}};
 // Automatic quality is conservative and bounded: sample only while explicitly enabled.
 let adaptation=false;async function autoAdapt(){if(adaptation||pref.profile!=='Auto'||!view||document.hidden)return;adaptation=true;const current=view,p=activeProfile;try{const timings=await current.benchmark(31);if(current!==view||pref.profile!=='Auto')return;const next=downgrade(p,timings.intervals);if(next!==p)await startGraphics(next);}catch(e){console.info('Quality sample unavailable:',String(e));}finally{adaptation=false;}}
 
