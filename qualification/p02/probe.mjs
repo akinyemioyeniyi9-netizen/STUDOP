@@ -2,7 +2,9 @@ import {MathfieldElement} from 'mathlive';
 import {ComputeEngine} from '@cortex-js/compute-engine';
 import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,MeshBuilder,Color4} from '@babylonjs/core';
 MathfieldElement.fontsDirectory='./fonts';
-const ce=new ComputeEngine(),input=document.querySelector('#input'),answer=document.querySelector('#answer');
+const ce=new ComputeEngine();
+MathfieldElement.computeEngine=ce;
+const input=document.querySelector('#input'),answer=document.querySelector('#answer');
 const width=document.querySelector('#width'),volume=document.querySelector('#volume'),canvas=document.querySelector('#canvas');
 let engine,scene,mesh; const dbName='studop-p02-synthetic';
 const renderState=()=>{const w=Number(width.value);if(!Number.isInteger(w)||w<1||w>8)return;volume.textContent=String(w*3*2);document.querySelector('#face').setAttribute('width',String(w*20));document.querySelector('svg').setAttribute('aria-label','Cuboid front face, width '+w+', height 3');if(mesh){mesh.scaling.x=w/2;scene.render();}};
@@ -22,16 +24,40 @@ function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open
 async function save(){const db=await openDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('attempts','readwrite');tx.objectStore('attempts').put({width:Number(width.value),volume:Number(volume.textContent)},'sample');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});document.querySelector('#saved').textContent='Saved';}finally{db.close();}}
 async function load(){const db=await openDb();try{return await new Promise((resolve,reject)=>{const r=db.transaction('attempts').objectStore('attempts').get('sample');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
 document.querySelector('#save').addEventListener('click',()=>save().catch(()=>document.querySelector('#saved').textContent='Not saved'));
-window.probe={load,mathJSON:()=>input.getValue('math-json'),dispose:()=>{scene?.dispose();engine?.dispose();mesh=undefined;},async graphics(backend){
+window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{scene?.dispose();engine?.dispose();mesh=undefined;},async webglEvidence(){
+  if(!engine||engine.webGLVersion!==2||!mesh)throw Error('WebGL2 scene not initialized');
+  const gl=canvas.getContext('webgl2');
+  function frame(){
+    renderState();mesh.computeWorldMatrix(true);scene.render();
+    const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+    gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL pixel read failed');
+    let nonBackground=0,hash=2166136261;
+    for(let i=0;i<pixels.length;i+=4){if(pixels[i]!==pixels[0]||pixels[i+1]!==pixels[1]||pixels[i+2]!==pixels[2])nonBackground++;for(let j=0;j<4;j++){hash=Math.imul(hash^pixels[i+j],16777619)>>>0;}}
+    if(nonBackground<100)throw Error('No rendered geometry in framebuffer');
+    return {size:mesh.getBoundingInfo().boundingBox.extendSizeWorld.scale(2).asArray(),volume:Number(volume.textContent),nonBackground,hash};
+  }
+  width.value='2';const initial=frame();width.value='4';const resized=frame();
+  if(initial.hash===resized.hash)throw Error('Geometry change did not change pixels');
+  const ext=gl.getExtension('WEBGL_lose_context');
+  if(!ext)return {initial,resized,recovery:{status:'UNSUPPORTED',reason:'WEBGL_lose_context unavailable'}};
+  function event(observable,label){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(label+' timeout')),15000);observable.addOnce(()=>{clearTimeout(timer);resolve();});});}
+  const lost=event(engine.onContextLostObservable,'context loss');ext.loseContext();await lost;
+  if(!gl.isContextLost())throw Error('Context did not become lost');
+  const restored=event(engine.onContextRestoredObservable,'context restoration');ext.restoreContext();await restored;
+  await scene.whenReadyAsync();const after=frame();
+  return {initial,resized,recovery:{status:'PASS',after}};
+},async graphics(backend){
   try{
     if(backend==='webgpu'){if(!navigator.gpu)return {status:'UNSUPPORTED',reason:'navigator.gpu unavailable'};engine=new WebGPUEngine(canvas,{antialias:true});await engine.initAsync();}
-    else if(backend==='webgl2'){if(!canvas.getContext('webgl2'))return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};engine=new Engine(canvas,true);if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
+    else if(backend==='webgl2'){if(!canvas.getContext('webgl2'))return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};engine=new Engine(canvas,true,{preserveDrawingBuffer:true,doNotHandleContextLost:false});if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
     else {canvas.hidden=true;renderState();return {status:'PASS',backend:'semantic',volume:Number(volume.textContent)};}
     scene=new Scene(engine);scene.clearColor=new Color4(0.1,0.15,0.2,1);
     const camera=new ArcRotateCamera('camera',Math.PI/3,Math.PI/3,10,Vector3.Zero(),scene);
     new HemisphericLight('light',new Vector3(0,1,0),scene);
     mesh=MeshBuilder.CreateBox('cuboid',{width:2,height:3,depth:2},scene);
     renderState();await scene.whenReadyAsync();scene.render();
+    mesh.computeWorldMatrix(true);
     const size=mesh.getBoundingInfo().boundingBox.extendSizeWorld.scale(2);
     return {status:'PASS',backend:engine.isWebGPU?'webgpu':'webgl2',size:[size.x,size.y,size.z],volume:Number(volume.textContent),vertices:mesh.getTotalVertices(),activeMeshes:scene.getActiveMeshes().length};
   }catch(e){return {status:'FAIL',reason:String(e)};}

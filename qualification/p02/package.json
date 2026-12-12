@@ -7,5 +7,16 @@
     "build": "node build.mjs",
     "test": "node --test exact.test.mjs",
     "browser": "node browser.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@babylonjs/core": "9.39.0",
+    "@cortex-js/compute-engine": "0.173.0",
+    "decimal.js": "10.6.0",
+    "esbuild": "0.28.2",
+    "mathjax": "3.2.2",
+    "mathlive": "0.111.4",
+    "playwright": "1.66.0",
+    "workbox-build": "7.3.0"
   }
 }

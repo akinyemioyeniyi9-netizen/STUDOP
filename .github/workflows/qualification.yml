@@ -26,7 +26,9 @@ jobs:
         run: |
           mkdir -p evidence
           if [ ! -f package-lock.json ]; then
-            npm install --save-exact $(cat candidates.txt) --ignore-scripts
+            npm install --ignore-scripts
+            base64 -w 1024 package-lock.json | sed 's/^/P02_LOCK:/'
+            sha256sum package-lock.json
             echo 'P02_LOCK_PENDING=true' >> "$GITHUB_ENV"
           fi
           cp package.json evidence/candidate-package.json
@@ -38,6 +40,7 @@ jobs:
       - name: Independent arithmetic oracle and symbolic probes
         run: |
           python3 oracle.py
+          set -o pipefail
           npm test | tee evidence/arithmetic.log
       - name: Build synthetic static fixture and Workbox service worker
         run: npm run build
@@ -49,7 +52,11 @@ jobs:
         if: always()
         run: |
           mkdir -p evidence
+          set +e
           npm audit --json > evidence/audit.json
+          code=$?
+          node -e 'const a=require("./evidence/audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities}))'
+          exit "$code"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
