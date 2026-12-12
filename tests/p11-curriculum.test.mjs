@@ -29,3 +29,12 @@ test('P11 adversarial manifest rejection and cross-reference integrity',()=>{
  for(const [mutate,code] of controls){const m=syntheticManifest();mutate(m);assert.equal(check(m).code,code,JSON.stringify(check(m)));}
  assert.equal(validateManifest('{"__proto__":{}}').code,'FORBIDDEN_KEY');assert.equal(validateManifest('{').code,'INVALID_JSON');assert.equal(validateManifest(' '.repeat(2000001)).code,'INPUT_LIMIT');assert.equal(validateManifest(JSON.stringify(Array.from({length:50001},()=>0))).code,'STRUCTURE_LIMIT');console.log(JSON.stringify({scope:'synthetic authoring schema, no actual lesson or approval',negativeControls:24,status:'PASS'}));
 });
+
+test('P11 draft scope, mathematical comparison notation and explicit method gaps',()=>{
+ const m=syntheticManifest();m.lessons[0].concept='Compare 2 < 3 and 7 > 5.';assert.equal(check(m).status,'valid');
+ m.lessons[0].methodRefs=[];m.lessons[0].methodGaps=['Additional qualified method required before assessment'];assert.equal(check(m).status,'valid');assert.equal(check(m).value.publicationEligible,false);
+ m.lessons[0].methodGaps=[];assert.equal(check(m).code,'MISSING_METHOD_DISPOSITION');
+ const scope=syntheticManifest();for(const k of ['lessons','items','tests','reviews'])scope[k]=[];const r=check(scope);assert.equal(r.status,'valid');assert.equal(r.value.coverage.authoredObjectives,0);assert.equal(r.value.coverage.approvedObjectives,0);
+ const orphan=syntheticManifest();orphan.tests.push({...orphan.tests[0],id:'T-unused'});assert.equal(check(orphan).code,'ORPHAN_TEST');
+ assert.equal(validateManifest('"'+ '£'.repeat(1000000)+'"').code,'INPUT_LIMIT');
+});
