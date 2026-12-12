@@ -3,7 +3,8 @@ import {cp,mkdir,rm,writeFile,readdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {generateSW} from 'workbox-build';
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-await build({entryPoints:['probe.mjs'],bundle:true,format:'esm',outfile:'dist/probe.js',minify:true,loader:{'.woff2':'file','.woff':'file','.ttf':'file'}});
+const built=await build({metafile:true,entryPoints:['probe.mjs'],bundle:true,format:'esm',outfile:'dist/probe.js',minify:true,loader:{'.woff2':'file','.woff':'file','.ttf':'file'}});
+await mkdir('evidence',{recursive:true});await writeFile('evidence/browser-bundle-metafile.json',JSON.stringify(built.metafile,null,2));
 await cp('index.html','dist/index.html');await cp('node_modules/mathlive/fonts','dist/fonts',{recursive:true});await cp('node_modules/mathjax/es5','dist/mathjax',{recursive:true});
 async function files(dir){const result=[];for(const e of await readdir('dist/'+dir,{withFileTypes:true})){const p=dir+'/'+e.name;if(e.isDirectory())result.push(...await files(p));else if(e.isFile())result.push(p);}return result;}
 // Use a deterministic explicit manifest rather than the incompatible transitive glob API.

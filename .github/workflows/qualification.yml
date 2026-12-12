@@ -46,6 +46,9 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium firefox webkit
       - name: Genuine browser runtime probes
         run: npm run browser
+      - name: Live GitHub Pages public synthetic hosting probe
+        if: success()
+        run: node hosted.mjs
       - name: Candidate vulnerability audit
         if: always()
         run: |
