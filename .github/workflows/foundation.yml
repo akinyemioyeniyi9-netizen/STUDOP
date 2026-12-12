@@ -28,8 +28,17 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Verify approved asset hashes and fetch pinned OFL fonts
+        run: node scripts/prepare-brand.mjs
       - run: pnpm build
       - run: test -s apps/web/out/index.html
+      - name: Install isolated browser qualification tools
+        run: |
+          cd qualification/p02
+          npm ci --ignore-scripts
+          npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Render brand specimens and test themes, states and reflow
+        run: cd qualification/p02 && node brand-browser.mjs
       - name: Audit dependencies
         run: |
           mkdir -p evidence-ci
