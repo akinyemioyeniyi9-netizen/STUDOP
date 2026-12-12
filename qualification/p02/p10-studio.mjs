@@ -46,7 +46,7 @@ async function startGraphics(override){
    if(candidate.status!=='valid'){console.info('Backend unavailable:',backend,candidate.code,candidate.reason??'');continue;}
    candidate.apply(outputs(state).value.geometry,state.camera,animation.step);await candidate.ready();
    if(ticket!==request||state.id!=='cuboid'){candidate.dispose();return;}
-   view=candidate;activeProfile=profile;activeBackend=backend;canvas.hidden=false;$('camera-controls').hidden=false;$('enable-gpu').disabled=false;$('gpu-status').textContent=backend+' · '+profile+' — exact results independent of graphics.';renderLayers();return;
+   view=candidate;activeProfile=profile;activeBackend=backend;canvas.hidden=false;$('camera-controls').hidden=false;$('enable-gpu').disabled=false;$('gpu-status').textContent=backend+' · '+profile+' — exact results independent of graphics.';renderLayers();if(pref.profile==='Auto')setTimeout(()=>{if(ticket===request)autoAdapt();},2000);return;
   }catch(e){console.info('Graphics setup failed:',backend,String(e));try{candidate?.dispose?.();}catch{}}
  }
  if(ticket===request)stopGPU('3D unavailable. Use the equivalent semantic diagram.');
@@ -58,7 +58,7 @@ media.addEventListener('change',()=>{prefsUI();if(reduced())animationAction('pau
 for(const [id,intent] of [['play','play'],['pause','pause'],['previous-layer','back'],['next-layer','step'],['replay','replay']])$(id).addEventListener('click',()=>animationAction(intent));
 $('disable-gpu').addEventListener('click',()=>stopGPU());for(const k of ['orbit','elevation','zoom'])$(k).addEventListener('input',()=>action({type:'camera',orbit:Number($('orbit').value),elevation:Number($('elevation').value),zoom:Number($('zoom').value)}));
 window.addEventListener('pagehide',()=>{clearTimer();stopGPU();});prefsUI();open('fraction');select.disabled=false;
-window.sveProbe={snapshot:()=>({state,outputs:outputs(state).value,animation,profile:activeProfile,backend:activeBackend,preferences:pref}),gpuEvidence:()=>view?.evidence()??null,loseWebGL:()=>view?.loseWebGL()??false,benchmark:async()=>{if(!view)return null;const current=view,profile=activeProfile;const frames=await current.benchmark(30);return {frames,profile,suggested:downgrade(profile,frames)};}};
+window.sveProbe={snapshot:()=>({state,outputs:outputs(state).value,animation,profile:activeProfile,backend:activeBackend,preferences:pref}),gpuEvidence:()=>view?.evidence()??null,loseWebGL:()=>view?.loseWebGL()??false,benchmark:async()=>{if(!view)return null;const current=view,profile=activeProfile;const timings=await current.benchmark(31);return {...timings,profile,suggested:downgrade(profile,timings.intervals)};}};
 // Automatic quality is conservative and bounded: sample only while explicitly enabled.
-let adaptation=false;async function autoAdapt(){if(adaptation||pref.profile!=='Auto'||!view||document.hidden)return;adaptation=true;const current=view,p=activeProfile;try{const frames=await current.benchmark(30);if(current!==view||pref.profile!=='Auto')return;const next=downgrade(p,frames);if(next!==p)await startGraphics(next);}catch(e){console.info('Quality sample unavailable:',String(e));}finally{adaptation=false;}}
-$('enable-gpu').addEventListener('click',()=>{if(pref.profile==='Auto')setTimeout(autoAdapt,2000);});
+let adaptation=false;async function autoAdapt(){if(adaptation||pref.profile!=='Auto'||!view||document.hidden)return;adaptation=true;const current=view,p=activeProfile;try{const timings=await current.benchmark(31);if(current!==view||pref.profile!=='Auto')return;const next=downgrade(p,timings.intervals);if(next!==p)await startGraphics(next);}catch(e){console.info('Quality sample unavailable:',String(e));}finally{adaptation=false;}}
+

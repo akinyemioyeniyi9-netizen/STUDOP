@@ -22,6 +22,7 @@ export function backendOrder(profile,requested='auto'){
 }
 export function renderSize(width,height,dpr,profile){
  if(!Object.hasOwn(PROFILES,profile)||![width,height,dpr].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>0))return {status:'invalid',code:'INVALID_RENDER_SIZE'};
+ if(profile==='Accessible')return {status:'unsupported',code:'SEMANTIC_ONLY'};
  const ratio=Math.min(dpr,PROFILES[profile].pixelRatio),scale=Math.min(ratio,1920/width,1080/height);
  return {status:'valid',value:{width:Math.max(1,Math.round(width*scale)),height:Math.max(1,Math.round(height*scale)),ratio:scale}};
 }

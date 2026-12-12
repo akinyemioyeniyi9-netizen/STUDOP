@@ -1,5 +1,5 @@
 // P10 PBR procedural cuboid. No mathematical quantities derived from meshes.
-import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,StandardMaterial,ShadowGenerator,Color3,Color4} from '@babylonjs/core';
+import {Engine,WebGPUEngine,Scene,ArcRotateCamera,Vector3,HemisphericLight,DirectionalLight,MeshBuilder,PBRMaterial,ShadowGenerator,Color3,Color4} from '@babylonjs/core';
 import {PROFILES,renderSize} from '../../packages/visualisation/presentation.mjs';
 export async function createPremiumView(canvas,backend,profile,onLost){
  const settings=PROFILES[profile];let engine,scene,disposed=false,losing=false,gl=null,lossObserver;
@@ -38,7 +38,7 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   }
   const evidence=async()=>{if(disposed||losing||!current)return null;scene.render();const w=engine.getRenderWidth(),h=engine.getRenderHeight();const raw=await engine.readPixels(0,0,w,h,true,true);const p=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);let nonBackground=0,hash=2166136261;for(let i=0;i+3<p.length;i+=4){if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])nonBackground++;for(let k=0;k<4;k++)hash=Math.imul(hash^p[i+k],16777619)>>>0;}
    return {backend,profile,size:outline.getBoundingInfo().boundingBox.extendSizeWorld.scale(2).asArray(),vertices:layers.filter(m=>m.isEnabled()).reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:layers.filter(m=>m.isEnabled()).length,highlighted:layers.filter(m=>m.isEnabled()&&m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
-  async function benchmark(frames=30){const durations=[];for(let i=0;i<frames;i++){await new Promise(r=>requestAnimationFrame(r));if(disposed||losing)break;const start=performance.now();scene.render();await engine.readPixels(0,0,1,1,true,true);durations.push(Math.max(.001,performance.now()-start));}return durations;}
+  async function benchmark(frames=30){const durations=[],intervals=[];let last=null;for(let i=0;i<frames;i++){const timestamp=await new Promise(r=>requestAnimationFrame(r));if(last!==null)intervals.push(timestamp-last);last=timestamp;if(disposed||losing)break;const start=performance.now();scene.render();await engine.readPixels(0,0,1,1,true,true);durations.push(Math.max(.001,performance.now()-start));}return {durations,intervals};}
   const resizeHandler=()=>{if(current)apply(current.g,current.view,current.step);};
   window.addEventListener('resize',resizeHandler);
   const dispose=()=>{window.removeEventListener('resize',resizeHandler);cleanup();};
