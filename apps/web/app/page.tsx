@@ -1,2 +1,10 @@
-import {DesignStudio} from './design-studio';
-export default function Page(){return <DesignStudio/>;}
+import Link from 'next/link';
+import {PublicFrame,ResumeLink} from './shell';
+import {Preview} from './preview';
+import {units} from './curriculum';
+export default function Page(){return <PublicFrame>
+ <section className="hero home-hero"><div><p className="eyebrow">MATHEMATICS / YEAR 7</p><h1>Build confidence.<br/>Understand mathematics.</h1><p className="lead">Explore the ideas behind the numbers, shapes and patterns that make mathematics meaningful.</p><div className="actions"><Link className="button primary" href="/workspace/dashboard/">Start learning <span aria-hidden="true">→</span></Link><Link className="button secondary" href="/curriculum/">Explore the curriculum</Link></div><p className="small">No account required. This is a development preview; lessons are not yet published.</p></div><Preview/></section>
+ <section aria-labelledby="journey"><div className="section-heading"><p className="eyebrow">01 / YOUR LEARNING JOURNEY</p><h2 id="journey">Explore. Understand. Practise.</h2></div><div className="feature-grid">{[['01','Explore','Discover the proposed Year 7 sequence and its connections.'],['02','Understand','Future lessons will explain methods through worked steps and visual representations.'],['03','Practise','Future practice will support reasoning, independent attempts and revision.']].map(([n,t,d])=><article className="card feature" key={n}><span className="feature-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+ <section aria-labelledby="course"><div className="section-heading"><p className="eyebrow">02 / CURRICULUM</p><h2 id="course">Year 7, one step at a time</h2><p>England-aligned proposed sequence. The nine core units remain subject to educational review.</p></div><div className="unit-grid">{units.map(u=><article className="card unit-card" key={u.id}><p className="eyebrow">{u.id} · {u.term}</p><h3>{u.title}</h3><p>{u.summary}</p><span className="badge">Not yet published</span></article>)}</div><div className="actions"><Link className="button primary" href="/curriculum/">View full course overview</Link></div></section>
+ <section className="closing-card"><div><h2>Begin with the workspace</h2><p>Browse without registration. Return to a previously visited section on this device.</p></div><div className="actions"><Link className="button primary" href="/workspace/dashboard/">Open workspace</Link><ResumeLink/></div></section>
+ </PublicFrame>;}
