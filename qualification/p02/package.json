@@ -1,0 +1,11 @@
+{
+  "name": "studop-p02-qualification",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test exact.test.mjs",
+    "browser": "node browser.mjs"
+  }
+}

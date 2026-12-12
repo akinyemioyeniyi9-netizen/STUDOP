@@ -1,0 +1,63 @@
+name: P02 qualification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: qualification/p02
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - name: Bootstrap candidate versions only when lock absent
+        run: |
+          mkdir -p evidence
+          if [ ! -f package-lock.json ]; then
+            npm install --save-exact $(cat candidates.txt) --ignore-scripts
+            echo 'P02_LOCK_PENDING=true' >> "$GITHUB_ENV"
+          fi
+          cp package.json evidence/candidate-package.json
+          cp package-lock.json evidence/candidate-lock.json
+          npm ci --ignore-scripts
+          npm ls --all --json > evidence/dependencies.json
+          node --version > evidence/environment.txt
+          uname -a >> evidence/environment.txt
+      - name: Independent arithmetic oracle and symbolic probes
+        run: |
+          python3 oracle.py
+          npm test | tee evidence/arithmetic.log
+      - name: Build synthetic static fixture and Workbox service worker
+        run: npm run build
+      - name: Install browser engines
+        run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Genuine browser runtime probes
+        run: npm run browser
+      - name: Candidate vulnerability audit
+        if: always()
+        run: |
+          mkdir -p evidence
+          npm audit --json > evidence/audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p02-qualification-evidence
+          path: qualification/p02/evidence/
+          retention-days: 7
+      - name: Require committed candidate lock
+        if: always()
+        run: |
+          test "${P02_LOCK_PENDING:-false}" = false
+          git diff --exit-code -- package.json package-lock.json
