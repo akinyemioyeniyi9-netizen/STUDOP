@@ -45,28 +45,48 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   // One indexed box per layer; at most 8. Reuse across updates, not per-frame allocation.
   const layers=[];for(let i=0;i<8;i++){const m=i===0?MeshBuilder.CreateBox('layer-0',{size:1},scene):layers[0].clone('layer-'+i);m.material=wine;m.enableEdgesRendering();m.edgesWidth=2;m.edgesColor=new Color4(.16,.07,.10,1);m.setEnabled(false);layers.push(m);}
   let shadow=null;if(settings.shadowSize){shadow=new ShadowGenerator(settings.shadowSize,key);shadow.usePercentageCloserFiltering=true;shadow.bias=.0005;shadow.normalBias=.02;for(const m of layers)shadow.addShadowCaster(m);}
-  let current=null,ready=false;
-  // On-demand rendering still requires complete engine frames. In WebGPU,
-  // the swap-chain texture expires at the browser's presentation boundary.
-  // Submit all drawing and optional readback in the same JS turn, before
-  // yielding or resizing. Do not retain pending commands for a later event.
-  function frame(readWidth=0,readHeight=0){
-   if(disposed||losing||!ready)return null;
-   engine.beginFrame();
-   try{scene.render();return readWidth&&readHeight?engine.readPixels(0,0,readWidth,readHeight,true,true):null;}
-   finally{engine.endFrame();}
-  }
+  let current=null,ready=false,dirty=true,raf=0,visible=true,lastFrame=-Infinity;
+  const pending=[];
+  // A single browser-frame scheduler owns drawing, resizing and readback.
+  // WebGPU presentation is tied to the compositor; keep a bounded refresh
+  // only while its canvas is in view. WebGL remains demand-rendered.
   function resize(){const rect=canvas.getBoundingClientRect();const s=renderSize(Math.max(1,rect.width),Math.max(1,rect.width*9/16),window.devicePixelRatio||1,profile).value;if(canvas.width!==s.width||canvas.height!==s.height)engine.setSize(s.width,s.height,true);}
-  function apply(g,view,step=g.depth){if(disposed||losing)return;current={g:{...g},view:{...view},step};resize();for(let i=0;i<layers.length;i++){const m=layers[i];m.setEnabled(i<g.depth);if(i>=g.depth)continue;m.scaling.set(g.width,g.height,1);m.position.set(0,g.height/2,i-(g.depth-1)/2);m.material=i<step?wine:uncounted;m.computeWorldMatrix(true);}
-   camera.target.set(0,g.height/2,0);camera.alpha=view.orbit*Math.PI/180;camera.beta=(90-view.elevation)*Math.PI/180;camera.radius=Math.max(10,Math.hypot(g.width,g.height,g.depth)*2.2)/view.zoom;frame();
+  function schedule(){if(!raf&&ready&&!disposed&&!losing&&!document.hidden&&(dirty||pending.length||(backend==='webgpu'&&visible)))raf=requestAnimationFrame(pump);}
+  function invalidate(){dirty=true;schedule();}
+  function pump(timestamp){
+   raf=0;if(disposed||losing||!ready||document.hidden)return;
+   const continuous=backend==='webgpu'&&visible&&timestamp-lastFrame>=1000/settings.targetFps-1;
+   if(!dirty&&!pending.length&&!continuous){schedule();return;}
+   const jobs=pending.splice(0),started=performance.now();dirty=false;lastFrame=timestamp;
+   try{
+    resize();const w=engine.getRenderWidth(),h=engine.getRenderHeight(),reads=[];
+    engine.beginFrame();
+    try{scene.render();for(const j of jobs){const rw=j.mode==='full'?w:j.mode==='sample'?1:0,rh=j.mode==='full'?h:j.mode==='sample'?1:0;reads.push(rw?engine.readPixels(0,0,rw,rh,true,true):Promise.resolve(null));}}
+    finally{engine.endFrame();}
+    for(const [i,j] of jobs.entries())Promise.resolve(reads[i]).then(raw=>j.resolve({raw,w,h,timestamp,duration:Math.max(.001,performance.now()-started)}),j.reject);
+   }catch(e){for(const j of jobs)j.reject(e);console.warn('GRAPHICS_FRAME_FAILED',String(e));loss();}
+   schedule();
   }
-  const evidence=async()=>{if(disposed||losing||!current||!ready)return null;const w=engine.getRenderWidth(),h=engine.getRenderHeight();const raw=await frame(w,h);const p=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);let nonBackground=0,hash=2166136261;for(let i=0;i+3<p.length;i+=4){if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])nonBackground++;for(let k=0;k<4;k++)hash=Math.imul(hash^p[i+k],16777619)>>>0;}
+  function requestFrame(mode='present'){
+   if(disposed||losing||!ready||document.hidden)return Promise.reject(Error('GRAPHICS_FRAME_UNAVAILABLE'));
+   if(pending.length>=8)return Promise.reject(Error('GRAPHICS_FRAME_QUEUE_LIMIT'));
+   return new Promise((resolve,reject)=>{pending.push({mode,resolve,reject});schedule();});
+  }
+  const intersection=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)invalidate();});
+  intersection.observe(canvas);
+  const sizeObserver=new ResizeObserver(invalidate);sizeObserver.observe(canvas);
+  const visibilityHandler=()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;for(const j of pending.splice(0))j.reject(Error('GRAPHICS_HIDDEN'));}else invalidate();};
+  document.addEventListener('visibilitychange',visibilityHandler);
+  function apply(g,view,step=g.depth){if(disposed||losing)return;current={g:{...g},view:{...view},step};for(let i=0;i<layers.length;i++){const m=layers[i];m.setEnabled(i<g.depth);if(i>=g.depth)continue;m.scaling.set(g.width,g.height,1);m.position.set(0,g.height/2,i-(g.depth-1)/2);m.material=i<step?wine:uncounted;m.computeWorldMatrix(true);}
+   camera.target.set(0,g.height/2,0);camera.alpha=view.orbit*Math.PI/180;camera.beta=(90-view.elevation)*Math.PI/180;camera.radius=Math.max(10,Math.hypot(g.width,g.height,g.depth)*2.2)/view.zoom;invalidate();
+  }
+  const evidence=async()=>{if(disposed||losing||!current||!ready)return null;const {raw,w,h}=await requestFrame('full');const p=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);let nonBackground=0,winePixels=0,hash=2166136261;for(let i=0;i+3<p.length;i+=4){if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])nonBackground++;const r=p[i],green=p[i+1],blue=p[i+2];if(Math.max(r,blue)>65&&Math.max(r,blue)-green>30&&Math.min(r,blue)-green>10&&Math.abs(r-blue)>10)winePixels++;for(let k=0;k<4;k++)hash=Math.imul(hash^p[i+k],16777619)>>>0;}
    const visible=layers.filter(m=>m.isEnabled()&&m.isVisible),bounds=visible.map(m=>m.getBoundingInfo().boundingBox);const size=['x','y','z'].map(k=>Math.max(...bounds.map(b=>b.maximumWorld[k]))-Math.min(...bounds.map(b=>b.minimumWorld[k])));
-   return {backend,profile,size,vertices:visible.reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:visible.length,uniqueLayerGeometries:new Set(visible.map(m=>m.geometry)).size,layerSizes:bounds.map(b=>b.extendSizeWorld.scale(2).asArray()),highlighted:visible.filter(m=>m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',decorativeAssets:{...assetEvidence,meshVertices:floor.getTotalVertices(),meshIndices:floor.getTotalIndices(),textureReady:texture?.isReady()??false,textureSize:texture?[texture.getSize().width,texture.getSize().height]:null},shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,hash,bytes:p.length};};
-  async function benchmark(frames=30){const durations=[],intervals=[];let last=null;for(let i=0;i<frames;i++){const timestamp=await new Promise(r=>requestAnimationFrame(r));if(last!==null)intervals.push(timestamp-last);last=timestamp;if(disposed||losing)break;const start=performance.now();await frame(1,1);durations.push(Math.max(.001,performance.now()-start));}return {durations,intervals};}
-  const resizeHandler=()=>{if(current)apply(current.g,current.view,current.step);};
+   return {backend,profile,size,vertices:visible.reduce((sum,m)=>sum+m.getTotalVertices(),0),layers:visible.length,uniqueLayerGeometries:new Set(visible.map(m=>m.geometry)).size,layerSizes:bounds.map(b=>b.extendSizeWorld.scale(2).asArray()),highlighted:visible.filter(m=>m.material===wine).length,pbr:wine.getClassName()==='PBRMaterial',decorativeAssets:{...assetEvidence,meshVertices:floor.getTotalVertices(),meshIndices:floor.getTotalIndices(),textureReady:texture?.isReady()??false,textureSize:texture?[texture.getSize().width,texture.getSize().height]:null},shadowSize:shadow?.getShadowMap()?.getSize().width??0,width:w,height:h,nonBackground,winePixels,hash,bytes:p.length};};
+  async function benchmark(frames=30){const durations=[],intervals=[];let last=null;for(let i=0;i<frames;i++){if(disposed||losing||document.hidden)break;const sample=await requestFrame('sample');if(last!==null)intervals.push(sample.timestamp-last);last=sample.timestamp;durations.push(sample.duration);}return {durations,intervals};}
+  const resizeHandler=()=>invalidate();
   window.addEventListener('resize',resizeHandler);
-  const dispose=()=>{window.removeEventListener('resize',resizeHandler);cleanup();};
-  return {status:'valid',apply,evidence,benchmark,dispose,ready:async()=>{await bounded(scene.whenReadyAsync(),15000,'GRAPHICS_READY_TIMEOUT');if(disposed||losing)throw Error('GRAPHICS_LOST_BEFORE_READY');ready=true;frame();},loseWebGL:()=>{const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true;}};
+  const dispose=()=>{if(raf)cancelAnimationFrame(raf);raf=0;for(const j of pending.splice(0))j.reject(Error('GRAPHICS_DISPOSED'));intersection.disconnect();sizeObserver.disconnect();document.removeEventListener('visibilitychange',visibilityHandler);window.removeEventListener('resize',resizeHandler);cleanup();};
+  return {status:'valid',apply,evidence,benchmark,dispose,ready:async()=>{await bounded(scene.whenReadyAsync(),15000,'GRAPHICS_READY_TIMEOUT');if(disposed||losing)throw Error('GRAPHICS_LOST_BEFORE_READY');ready=true;await requestFrame();},loseWebGL:()=>{const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();return true;}};
  }catch(e){cleanup();return {status:'unsupported',code:'GRAPHICS_INITIALISATION_FAILED',reason:String(e)};}
 }
