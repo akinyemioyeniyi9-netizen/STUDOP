@@ -4,11 +4,11 @@
   "version": "0.0.1",
   "scripts": {
     "build": "next build",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "15.5.12",
+    "next": "15.5.29",
     "react": "19.1.5",
     "react-dom": "19.1.5"
   },
@@ -18,7 +18,7 @@
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
     "eslint": "9.39.1",
-    "eslint-config-next": "15.5.12",
+    "eslint-config-next": "15.5.29",
     "@eslint/eslintrc": "3.3.1"
   }
 }

@@ -5,6 +5,8 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
 concurrency:
   group: foundation-${{ github.ref }}
   cancel-in-progress: true
@@ -24,6 +26,8 @@ jobs:
         run: |
           if [ ! -f pnpm-lock.yaml ]; then
             pnpm install --lockfile-only --no-frozen-lockfile
+            base64 -w 1024 pnpm-lock.yaml | sed 's/^/STUDOP_LOCK:/'
+            sha256sum pnpm-lock.yaml
             echo 'LOCK_PENDING=true' >> "$GITHUB_ENV"
           fi
       - run: pnpm install --frozen-lockfile
@@ -35,12 +39,17 @@ jobs:
       - name: Audit dependencies
         run: |
           mkdir -p evidence-ci
+          set +e
           pnpm audit --json > evidence-ci/audit.json
+          result=$?
+          node -e 'const a=require("./evidence-ci/audit.json"); console.log(JSON.stringify({metadata:a.metadata,advisories:Object.values(a.advisories||{}).map(x=>({module:x.module_name,severity:x.severity,patched:x.patched_versions,title:x.title}))}))'
+          exit "$result"
       - name: Licence inventory
         if: always()
         run: |
           mkdir -p evidence-ci
           pnpm licenses list --json > evidence-ci/licenses.json
+          node -e 'const l=require("./evidence-ci/licenses.json"); console.log(JSON.stringify(Object.fromEntries(Object.entries(l).map(([k,v])=>[k,v.map(x=>x.name)]))))'
       - name: Generate CycloneDX SBOM
         if: always()
         run: |
