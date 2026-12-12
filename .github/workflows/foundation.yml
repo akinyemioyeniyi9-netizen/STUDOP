@@ -48,6 +48,8 @@ jobs:
           "$RUNNER_TEMP/studop-sympy/bin/python" -m pip list --format=json > evidence-ci/p06/python-dependencies.json
           cd qualification/p02
           P06_PYTHON="$RUNNER_TEMP/studop-sympy/bin/python" node symbolic-browser.mjs
+      - name: Independent method witnesses across browser runtimes
+        run: cd qualification/p02 && node methods-browser.mjs
       - name: Render brand specimens and test themes, states and reflow
         run: cd qualification/p02 && node brand-browser.mjs
       - name: Verify public and anonymous workspace route matrix
