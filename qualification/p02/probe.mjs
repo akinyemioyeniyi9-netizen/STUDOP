@@ -41,15 +41,15 @@ window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{sce
   if(initial.hash===resized.hash)throw Error('Geometry change did not change pixels');
   const ext=gl.getExtension('WEBGL_lose_context');
   if(!ext)return {initial,resized,recovery:{status:'UNSUPPORTED',reason:'WEBGL_lose_context unavailable'}};
-  function event(observable,label){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(label+' timeout')),15000);observable.addOnce(()=>{clearTimeout(timer);resolve();});});}
-  const lost=event(engine.onContextLostObservable,'context loss');ext.loseContext();await lost;
+  function event(target,type,timeout){return new Promise((resolve,reject)=>{const handler=e=>{clearTimeout(timer);if(type==='webglcontextlost')e.preventDefault();resolve(e.type);};const timer=setTimeout(()=>{target.removeEventListener(type,handler);reject(Error(type+' timeout'));},timeout);target.addEventListener(type,handler,{once:true});});}
+  const lost=event(canvas,'webglcontextlost',15000);ext.loseContext();await lost;
   if(!gl.isContextLost())throw Error('Context did not become lost');
-  const restored=event(engine.onContextRestoredObservable,'context restoration');
+  const restored=event(canvas,'webglcontextrestored',15000);
   // Browsers deliver loss asynchronously and require cancellation of the DOM event before restore.
   await new Promise(r=>setTimeout(r,500));
   ext.restoreContext();
   let mode='native-context-restoration',nativeError=null;
-  try{await restored;}catch(e){
+  try{await restored;if(gl.isContextLost())throw Error('Native context still lost');await new Promise(r=>setTimeout(r,100));await scene.whenReadyAsync();frame();}catch(e){
     nativeError=String(e);mode='fresh-canvas-recovery';
     // Real context loss has already been verified. Rebuild the scene from authoritative state
     // if native restoration is unavailable. Keep the native failure distinct in evidence.
@@ -67,7 +67,7 @@ window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{sce
 },async graphics(backend){
   try{
     if(backend==='webgpu'){if(!navigator.gpu)return {status:'UNSUPPORTED',reason:'navigator.gpu unavailable'};engine=new WebGPUEngine(canvas,{antialias:true});await engine.initAsync();}
-    else if(backend==='webgl2'){const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true});if(!gl)return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};canvas.addEventListener('webglcontextlost',e=>e.preventDefault());engine=new Engine(gl,true,{preserveDrawingBuffer:true,doNotHandleContextLost:false});if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
+    else if(backend==='webgl2'){const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true});if(!gl)return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};canvas.addEventListener('webglcontextlost',e=>e.preventDefault());engine=new Engine(canvas,true,{preserveDrawingBuffer:true,doNotHandleContextLost:false});if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
     else {canvas.hidden=true;renderState();return {status:'PASS',backend:'semantic',volume:Number(volume.textContent)};}
     scene=new Scene(engine);scene.clearColor=new Color4(0.1,0.15,0.2,1);
     const camera=new ArcRotateCamera('camera',Math.PI/3,Math.PI/3,10,Vector3.Zero(),scene);

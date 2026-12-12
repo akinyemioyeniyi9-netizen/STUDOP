@@ -15,7 +15,7 @@ for(const [name,kind] of Object.entries({chromium,firefox,webkit})){
     const context=await browser.newContext();
     for(const backend of ['webgl2','webgpu']){
       try {
-      const page=await context.newPage();await page.goto(url);await page.waitForFunction(()=>!!window.probe);await page.locator('#width').fill('4');
+      const page=await context.newPage();page.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log(name+' '+backend+' '+m.text().slice(0,500));});await page.goto(url);await page.waitForFunction(()=>!!window.probe);await page.locator('#width').fill('4');
       const r=await page.evaluate(b=>window.probe.graphics(b),backend);
       if(r.status==='PASS'){assert.equal(r.backend,backend);assert.deepEqual(r.size,[4,3,2]);assert.equal(r.volume,24);assert.ok(r.vertices>0&&r.activeMeshes>0);await page.screenshot({path:'evidence/'+name+'-'+backend+'.png'});}
       if(backend==='webgl2'&&r.status==='PASS'){
@@ -51,7 +51,7 @@ for(const [name,kind] of Object.entries({chromium,firefox,webkit})){
     assert.deepEqual(await page.evaluate(()=>window.probe.load()),{width:6,volume:36});
     await context.setOffline(false);
     const axe=await new AxeBuilder({page}).analyze();
-    report.push({browser:name,case:'math input/notation, malformed input, fallback, persistence and offline reload',status:'PASS',mathJSON,axeViolations:axe.violations.map(v=>v.id),errors});
+    assert.equal(axe.violations.length,0,'Accessibility violations');assert.equal(errors.length,0,'Unhandled page errors');report.push({browser:name,case:'math input/notation, malformed input, fallback, persistence and offline reload',status:'PASS',mathJSON,axeViolations:axe.violations.map(v=>v.id),errors});
     await page.screenshot({path:'evidence/'+name+'-semantic.png'});
     await context.close();
   }catch(e){report.push({browser:name,status:'FAIL',reason:String(e)});}

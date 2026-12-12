@@ -33,6 +33,8 @@ jobs:
           npm ls --all --json > evidence/dependencies.json
           node --version > evidence/environment.txt
           uname -a >> evidence/environment.txt
+      - name: Candidate licence inventory and original notices
+        run: node licences.mjs
       - name: Independent arithmetic oracle and symbolic probes
         run: |
           python3 oracle.py
