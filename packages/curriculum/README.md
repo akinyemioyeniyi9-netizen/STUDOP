@@ -1,2 +1,2 @@
-# curriculum
-Reserved module boundary; not implemented. See STD-003.
+# StudOp Curriculum Engine (SCE)
+P11 preparatory engineering, STD-003 E04 and Q05. `validateManifest(rawJSON)` validates bounded private draft structure and cross references, returns separate candidate/authored/verified/reviewed/approved/published counts. This is structural validation only, not verification of educational prose, actual test execution or reviewer authenticity. Public `resolveEdition`, `listObjectives`, `getLesson` fail closed for all content: no trusted approved release exists. No release-building API or public import of draft manifests. Future trusted publication boundary and independent sign-off remain mandatory. Synthetic fixtures only; private real authoring pack and restricted review evidence are not committed. Version 0.1.0; no dependency changes.
