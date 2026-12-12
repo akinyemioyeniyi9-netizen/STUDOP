@@ -42,6 +42,8 @@ jobs:
           npm test | tee evidence/arithmetic.log
       - name: Build synthetic static fixture and Workbox service worker
         run: npm run build
+      - name: Capacity boundary and synthetic provider failure exercise
+        run: node capacity.mjs
       - name: Install browser engines
         run: npx --no-install playwright install --with-deps chromium firefox webkit
       - name: Genuine browser runtime probes
