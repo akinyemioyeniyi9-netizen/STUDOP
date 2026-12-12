@@ -6,3 +6,6 @@ Sponsor requests deployment after both post-merge checks pass. Exact source 5832
 
 ## Corrected Bundle 4 refresh
 Original deployment gates failed closed on WebKit preview regression. Corrective PR #9 merged at f8c16300f96aecb4dc9092f82a674df0dfd153c2. Require both corrected main post-merge runs 48999732894 and 48999732984. Preserve actual route matrix, licence and audit gates; no learner publication.
+
+## Bundle 5 refresh
+Sponsor explicitly approves restricted engineering closure in PR #11 and requests preview deployment after post-merge verification. Exact protected source 072061d4a070163c604d378843d8b147a3456bd8; require both post-merge runs 49032793648 and 49032793631 to succeed. Preserve shell-only redistribution, route matrix, security, and live revision gates. P09/P10 qualification studios remain isolated; do not distribute Babylon runtime or activate unvalidated learning functionality. Physical-device, manual accessibility, independent education and production gates retained.

@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   NEXT_TELEMETRY_DISABLED: '1'
-  STUDOP_SOURCE_SHA: f8c16300f96aecb4dc9092f82a674df0dfd153c2
+  STUDOP_SOURCE_SHA: 072061d4a070163c604d378843d8b147a3456bd8
 concurrency:
   group: studop-preview-build
   cancel-in-progress: true
@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Require successful Bundle 4 post-merge checks before building
+      - name: Require successful Bundle 5 post-merge checks before building
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in 48999732894 48999732984; do
+          for id in 49032793648 49032793631; do
             gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
             test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')" = "$STUDOP_SOURCE_SHA success"
           done
