@@ -1,22 +1,20 @@
 'use client';
 import Image from 'next/image';
-import {useEffect,useRef,useState} from 'react';
-type Theme='light'|'dark'|'system';
+import {useRef,useState} from 'react';
+import {Appearance} from './shell';
+import {assetPath} from './asset-path';
 const panels=['Components','Feedback','Visual language'] as const;
-const themes:Theme[]=['light','dark','system'];
 export function DesignStudio(){
- const [theme,setTheme]=useState<Theme>('light'),[tab,setTab]=useState(0),[status,setStatus]=useState('Ready'),[busy,setBusy]=useState(false),[quantity,setQuantity]=useState('4'),[invalid,setInvalid]=useState(false),[motion,setMotion]=useState(false),[ack,setAck]=useState(false);
+ const [tab,setTab]=useState(0),[status,setStatus]=useState('Ready'),[busy,setBusy]=useState(false),[quantity,setQuantity]=useState('4'),[invalid,setInvalid]=useState(false),[motion,setMotion]=useState(false),[ack,setAck]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),opener=useRef<HTMLButtonElement>(null),tabs=useRef<(HTMLButtonElement|null)[]>([]);
- useEffect(()=>{try{const value=localStorage.getItem('studop-theme');if(themes.includes(value as Theme))setTheme(value as Theme);}catch{/* storage optional */}},[]);
- useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('studop-theme',theme);}catch{/* no hidden dependency */}},[theme]);
  function chooseTab(n:number){setTab(n);tabs.current[n]?.focus();}
  function validate(){const n=Number(quantity);const good=quantity.trim()!==''&&Number.isInteger(n)&&n>=1&&n<=8;setInvalid(!good);setStatus(good?'Sample input accepted.':'Check the number and try again.');}
  function sample(){setBusy(true);setStatus('Processing sample…');setTimeout(()=>{setBusy(false);setStatus('Sample action complete.');},300);}
  return <>
  <a className="skip-link" href="#main">Skip to main content</a>
  <header className="site-header"><div className="header-inner"><a href="#main" className="brand-link" aria-label="StudOp Mathematics — design specimen">
- {(['light','dark'] as const).map(t=><span key={t} className={'brand-variant brand-'+t}><Image className="brand-wide" src={'/brand/primary-horizontal-'+t+'.svg'} width={1970} height={620} alt="" priority/><Image className="brand-compact" src={'/brand/emblem-'+t+'.svg'} width={600} height={580} alt="" loading="eager"/></span>)}</a>
- <label className="theme-control">Appearance<select value={theme} onChange={e=>setTheme(e.target.value as Theme)}>{themes.map(t=><option key={t} value={t}>{t[0].toUpperCase()+t.slice(1)}</option>)}</select></label></div></header>
+ {(['light','dark'] as const).map(t=><span key={t} className={'brand-variant brand-'+t}><Image className="brand-wide" src={assetPath('/brand/primary-horizontal-'+t+'.svg')} width={1970} height={620} alt="" priority/><Image className="brand-compact" src={assetPath('/brand/emblem-'+t+'.svg')} width={600} height={580} alt="" loading="eager"/></span>)}</a>
+ <Appearance/></div></header>
  <main id="main" className="wrap" tabIndex={-1}>
  <section className="hero"><div><p className="eyebrow">STUDOP / DESIGN SYSTEM / 01</p><h1>Mathematics, with clarity.</h1><p className="lead">An academic visual language for a calm, purposeful learning experience.</p><p className="disclaimer">Engineering design specimen only. No approved lessons, accounts or learner progress.</p><a className="button primary" href="#specimens">Explore components <span aria-hidden="true">→</span></a></div><div className="hero-art"><svg viewBox="0 0 320 230" role="img" aria-label="Decorative line illustration of a sphere, cube and intersecting geometric arcs"><g fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="92" cy="86" r="55"/><ellipse cx="92" cy="86" rx="22" ry="55"/><ellipse cx="92" cy="86" rx="55" ry="22"/><path d="M172 93 235 57 292 89 292 157 229 194 172 161Z M172 93 229 127 292 89 M229 127V194"/><path strokeDasharray="4 6" d="M30 199Q154 5 303 35M19 155Q170 256 310 129"/></g></svg><span className="eyebrow">FORM • STRUCTURE • PRECISION</span></div></section>
  <section aria-labelledby="palette"><div className="section-heading"><p className="eyebrow">01 / FOUNDATIONS</p><h2 id="palette">The academic palette</h2></div><div className="swatches">{[['Academic Wine','#7A0E2E'],['Academic Black','#0B0B0B'],['Academic Cream','#F7F3EA'],['Neutral Grey','#D9D9D9']].map(([name,hex])=><article className="swatch" key={hex}><div style={{background:hex}} className="swatch-colour" aria-hidden="true"/><strong>{name}</strong><code>{hex}</code></article>)}</div></section>

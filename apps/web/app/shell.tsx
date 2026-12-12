@@ -4,17 +4,19 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {sections,sectionTitle} from './curriculum';
+import {assetPath} from './asset-path';
 type Theme='light'|'dark'|'system';
 const themes:Theme[]=['light','dark','system'];
-const ThemeContext=createContext<{theme:Theme;setTheme:(t:Theme)=>void}>({theme:'light',setTheme:()=>{}});
+const ThemeContext=createContext<{theme:Theme;setTheme:(t:Theme)=>void;ready:boolean}>({theme:'light',setTheme:()=>{},ready:false});
+export const useAppearance=()=>useContext(ThemeContext);
 export function ThemeProvider({children}:{children:ReactNode}){
  const [theme,setTheme]=useState<Theme>('light'),[ready,setReady]=useState(false);
  useEffect(()=>{try{const t=localStorage.getItem('studop-theme');if(themes.includes(t as Theme))setTheme(t as Theme);}catch{}setReady(true);},[]);
  useEffect(()=>{if(!ready)return;document.documentElement.dataset.theme=theme;try{localStorage.setItem('studop-theme',theme);}catch{}},[theme,ready]);
- return <ThemeContext.Provider value={{theme,setTheme}}>{children}</ThemeContext.Provider>;
+ return <ThemeContext.Provider value={{theme,setTheme,ready}}>{children}</ThemeContext.Provider>;
 }
-export function Appearance(){const {theme,setTheme}=useContext(ThemeContext);return <label className="theme-control">Appearance<select value={theme} onChange={e=>setTheme(e.target.value as Theme)}>{themes.map(t=><option key={t} value={t}>{t[0].toUpperCase()+t.slice(1)}</option>)}</select></label>;}
-export function Brand({footer=false}:{footer?:boolean}){return <Link href="/" className={'brand-link '+(footer?'footer-brand':'')} aria-label="StudOp Mathematics home">{(['light','dark'] as const).map(t=><span key={t} className={'brand-variant brand-'+t}><Image className="brand-wide" src={'/brand/primary-horizontal-'+t+'.svg'} width={1970} height={620} alt="" loading="eager"/><Image className="brand-compact" src={'/brand/emblem-'+t+'.svg'} width={600} height={580} alt="" loading="eager"/></span>)}</Link>;}
+export function Appearance(){const {theme,setTheme,ready}=useAppearance();return <label className="theme-control">Appearance<select disabled={!ready} value={theme} onChange={e=>setTheme(e.target.value as Theme)}>{themes.map(t=><option key={t} value={t}>{t[0].toUpperCase()+t.slice(1)}</option>)}</select></label>;}
+export function Brand({footer=false}:{footer?:boolean}){return <Link href="/" className={'brand-link '+(footer?'footer-brand':'')} aria-label="StudOp Mathematics home">{(['light','dark'] as const).map(t=><span key={t} className={'brand-variant brand-'+t}><Image className="brand-wide" src={assetPath('/brand/primary-horizontal-'+t+'.svg')} width={1970} height={620} alt="" loading="eager"/><Image className="brand-compact" src={assetPath('/brand/emblem-'+t+'.svg')} width={600} height={580} alt="" loading="eager"/></span>)}</Link>;}
 export function SiteHeader(){const pathname=usePathname();const drawer=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{drawer.current?.close();},[pathname]);
  const links=[['/','Home'],['/curriculum/','Curriculum'],['/help/','Help']];

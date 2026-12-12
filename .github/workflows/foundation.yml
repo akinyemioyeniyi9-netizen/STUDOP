@@ -13,7 +13,7 @@ concurrency:
 jobs:
   foundation:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -41,6 +41,11 @@ jobs:
         run: cd qualification/p02 && node brand-browser.mjs
       - name: Verify public and anonymous workspace route matrix
         run: cd qualification/p02 && node shell-browser.mjs
+      - name: Build and verify GitHub Pages project-path export (local only)
+        run: |
+          NEXT_PUBLIC_STUDOP_BASE_PATH=/STUDOP pnpm build
+          cd qualification/p02
+          STUDOP_TEST_BASE_PATH=/STUDOP node shell-browser.mjs
       - name: Audit dependencies
         run: |
           mkdir -p evidence-ci
