@@ -1,0 +1,60 @@
+name: StudOp development preview build
+on:
+  push:
+    branches: [preview-build]
+permissions:
+  contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  STUDOP_SOURCE_SHA: fca50ae9811daa26762400993fa35d99c86cf964
+concurrency:
+  group: studop-preview-build
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.11.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: node scripts/prepare-brand.mjs
+      - name: Build isolated project preview and collect actual client-module provenance
+        run: |
+          NEXT_PUBLIC_STUDOP_BASE_PATH=/STUDOP/preview STUDOP_PREVIEW_AUDIT=1 pnpm build
+          pnpm licenses list --json > evidence-ci/licenses.json
+          node scripts/licence-review.mjs
+          node scripts/preview-redistribution.mjs
+      - name: Verify all preview routes and interactions
+        run: |
+          cd qualification/p02
+          npm ci --ignore-scripts
+          npx --no-install playwright install --with-deps chromium firefox webkit
+          STUDOP_TEST_BASE_PATH=/STUDOP/preview node shell-browser.mjs
+      - name: Final preview security and immutable lock
+        run: |
+          pnpm audit --json > evidence-ci/preview/audit.json
+          git diff --exit-code -- pnpm-lock.yaml qualification/p02/package-lock.json
+      - name: Stamp build provenance
+        run: |
+          node -e 'const fs=require("node:fs"); fs.writeFileSync("apps/web/out/preview-revision.json",JSON.stringify({source:process.env.STUDOP_SOURCE_SHA,build:process.env.GITHUB_SHA,scope:"public non-production engineering preview; learning disabled"},null,2))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: preview-audit-evidence
+          path: evidence-ci/
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-preview-static-export
+          path: apps/web/out/
+          include-hidden-files: false
+          retention-days: 7
