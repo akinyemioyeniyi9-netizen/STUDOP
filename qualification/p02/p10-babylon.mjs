@@ -19,6 +19,9 @@ export async function createPremiumView(canvas,backend,profile,onLost){
    if(engine.webGLVersion!==2)throw Error('WEBGL2_REQUIRED');
    canvas.addEventListener('webglcontextlost',domLost);
   }else return {status:'unsupported',code:'UNKNOWN_BACKEND'};
+  // Babylon can assign a tabIndex during engine setup. The canvas is a redundant,
+  // noninteractive visual; all camera and mathematical actions use named DOM controls.
+  canvas.inert=true;canvas.tabIndex=-1;
   lossObserver=engine.onContextLostObservable.add(loss);
   scene=new Scene(engine);scene.clearColor=new Color4(.969,.953,.918,1);
   const camera=new ArcRotateCamera('camera',Math.PI/4,Math.PI/3,18,new Vector3(0,1,0),scene);

@@ -47,7 +47,7 @@ async function startGraphics(override){
    if(candidate.status!=='valid'){console.info('Backend unavailable:',backend,candidate.code,candidate.reason??'');continue;}
    candidate.apply(outputs(state).value.geometry,state.camera,animation.step);await candidate.ready();
    if(ticket!==request||state.id!=='cuboid'){candidate.dispose();return;}
-   view=candidate;activeProfile=profile;activeBackend=backend;canvas.hidden=false;$('camera-controls').hidden=false;$('enable-gpu').disabled=false;$('gpu-status').textContent=backend+' · '+profile+' — exact results independent of graphics.';renderLayers();if(pref.profile==='Auto')setTimeout(()=>{if(ticket===request)autoAdapt();},2000);return;
+   view=candidate;activeProfile=profile;activeBackend=backend;canvas.inert=true;canvas.tabIndex=-1;canvas.hidden=false;$('camera-controls').hidden=false;$('enable-gpu').disabled=false;$('gpu-status').textContent=backend+' · '+profile+' — exact results independent of graphics.';renderLayers();if(pref.profile==='Auto')setTimeout(()=>{if(ticket===request)autoAdapt();},2000);return;
   }catch(e){console.info('Graphics setup failed:',backend,String(e));try{candidate?.dispose?.();}catch{}}
  }
  if(ticket===request)stopGPU('3D unavailable. Use the equivalent semantic diagram.');
