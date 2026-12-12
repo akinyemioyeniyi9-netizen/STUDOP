@@ -29,7 +29,7 @@ export async function createPremiumView(canvas,backend,profile,onLost){
   const uncounted=new PBRMaterial('uncounted-layer',scene);uncounted.albedoColor=new Color3(.72,.65,.67);uncounted.metallic=0;uncounted.roughness=.74;
   const outline=MeshBuilder.CreateBox('exact-bounds',{size:1},scene);outline.isVisible=false;
   // One indexed box per layer; at most 8. Reuse across updates, not per-frame allocation.
-  const layers=Array.from({length:8},(_,i)=>{const m=MeshBuilder.CreateBox('layer-'+i,{size:1},scene);m.material=wine;m.enableEdgesRendering();m.edgesWidth=2;m.edgesColor=new Color4(.16,.07,.10,1);m.setEnabled(false);return m;});
+  const layers=[];for(let i=0;i<8;i++){const m=i===0?MeshBuilder.CreateBox('layer-0',{size:1},scene):layers[0].clone('layer-'+i);m.material=wine;m.enableEdgesRendering();m.edgesWidth=2;m.edgesColor=new Color4(.16,.07,.10,1);m.setEnabled(false);layers.push(m);}
   let shadow=null;if(settings.shadowSize){shadow=new ShadowGenerator(settings.shadowSize,key);shadow.usePercentageCloserFiltering=true;shadow.bias=.0005;shadow.normalBias=.02;for(const m of layers)shadow.addShadowCaster(m);}
   let current=null;
   function resize(){const rect=canvas.getBoundingClientRect();const s=renderSize(Math.max(1,rect.width),Math.max(1,rect.width*9/16),window.devicePixelRatio||1,profile).value;if(canvas.width!==s.width||canvas.height!==s.height)engine.setSize(s.width,s.height,true);}
