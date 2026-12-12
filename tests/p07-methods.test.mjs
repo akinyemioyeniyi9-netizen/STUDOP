@@ -46,3 +46,14 @@ test('P07 independent Python candidate witness oracle',()=>{
  }
  console.log(JSON.stringify({oracle:'Python Fraction/statistics independent candidate witnesses',seed:o.seed,cases:o.cases.length,assertions:o.cases.length*3,status:'PASS'}));
 });
+
+test('P07 adversarial witness binding and nontrivial algebra regressions',()=>{
+ for(const [task,witness] of [
+ [{methodId:'M02',expression:'10+20',left:'100',right:'70'},{operation:'compensate-subtract',adjustment:'1',adjustedLeft:'101',adjustedRight:'71',result:'30'}],
+ [{methodId:'M05',expression:'2+3',left:'2',right:'-3'},{operation:'subtract-negative',addend:'3',result:'5'}],
+ [{methodId:'M15',expression:'3x+2'},{operation:'collect',result:'3x+2'}],
+ [{methodId:'M15',expression:'x^2+1'},{operation:'collect',result:'x*x+1'}],
+ [{methodId:'M16',expression:'6x+9'},{operation:'factor',result:'1(6x+9)'}],
+ [{methodId:'M17',equation:'3x=15'},{operation:'balance-add',operand:'0',result:'3x=15'}]
+ ])assert.equal(validateStep(task,witness).status,'invalid',JSON.stringify({task,witness}));
+});

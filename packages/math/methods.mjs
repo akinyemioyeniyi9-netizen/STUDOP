@@ -43,9 +43,12 @@ function singleReduction(before,after){const a=get(n.parse(text(before))),b=get(
  // Serialize replacement values exactly even when nonterminating.
  function shape(t){if(t.replacement)return JSON.stringify(t.replacement);if(literal(t))return JSON.stringify(get(n.evaluate(t)));if(t.type==='binary')return JSON.stringify([t.operator,shape(t.left),shape(t.right)]);return JSON.stringify([t.operator,shape(t.operand)]);}
  return canonical(a)!==canonical(b)&&candidates(a).some(c=>shape(c)===canonical(b));}
+function bindOperands(t,operator){const tree=get(n.parse(text(t.expression)));require(tree.type==='binary'&&tree.operator===operator,'TASK_OPERAND_MISMATCH');check(eq(get(n.evaluate(tree.left)),num(t.left))&&eq(get(n.evaluate(tree.right)),num(t.right)),'TASK_OPERAND_MISMATCH');}
 function taskExpected(t,id){switch(id){
  case 'M01':return op('*',num(t.value),op('^',num('10'),num(t.power)));
- case 'M02':case 'M05':case 'M07':return num(t.expression);
+ case 'M02':{const tree=get(n.parse(text(t.expression)));require(tree.type==='binary'&&['+','-'].includes(tree.operator),'INVALID_TASK');bindOperands(t,tree.operator);return num(t.expression);}
+ case 'M05':bindOperands(t,'-');return num(t.expression);
+ case 'M07':return num(t.expression);
  case 'M03':return mul(num(t.left),num(t.right));
  case 'M04':return get(n.divideWithRemainder(num(t.dividend),num(t.divisor)));
  case 'M06':require(['root','factors'].includes(t.kind),'INVALID_TASK');return t.kind==='root'?get(n.principalRoot(num(t.value))):get(n.factorise(num(t.value)));
@@ -81,8 +84,8 @@ function answer(t,id,v,expected){switch(id){
 function step(t,id,w,expected){require(obj(w),'INVALID_STEP');if(!METHODS[id].transformations.includes(w.operation))fail('UNSUPPORTED_METHOD_OPERATION','unsupported');
  switch(w.operation){
  case 'scale':check(eq(num(w.factor),op('^',num('10'),num(t.power)))&&scalarAnswer(w.result,expected));break;
- case 'partition-add':{const a=nums(w.leftParts),b=nums(w.rightParts);const l=num(t.left),r=num(t.right);check(eq(add(l,r),expected)&&eq(sum(a),l)&&eq(sum(b),r)&&eq(sum([...a,...b]),num(w.result))&&scalarAnswer(w.result,expected));break;}
- case 'compensate-subtract':{const a=num(t.left),b=num(t.right),k=num(w.adjustment);check(eq(sub(a,b),expected)&&eq(num(w.adjustedLeft),add(a,k))&&eq(num(w.adjustedRight),add(b,k))&&scalarAnswer(w.result,expected));break;}
+ case 'partition-add':{bindOperands(t,'+');const a=nums(w.leftParts),b=nums(w.rightParts);const l=num(t.left),r=num(t.right);check(eq(add(l,r),expected)&&eq(sum(a),l)&&eq(sum(b),r)&&eq(sum([...a,...b]),num(w.result))&&scalarAnswer(w.result,expected));break;}
+ case 'compensate-subtract':{bindOperands(t,'-');const a=num(t.left),b=num(t.right),k=num(w.adjustment);check(nonzero(k)&&eq(sub(a,b),expected)&&eq(num(w.adjustedLeft),add(a,k))&&eq(num(w.adjustedRight),add(b,k))&&scalarAnswer(w.result,expected));break;}
  case 'distribute-product':{const parts=nums(w.parts),products=nums(w.products);check(eq(sum(parts),num(t.right))&&parts.length===products.length&&parts.every((p,i)=>eq(mul(num(t.left),p),products[i]))&&eq(sum(products),num(w.result))&&scalarAnswer(w.result,expected));break;}
  case 'division-remainder':check(answer(t,id,w.result,expected));break;
  case 'subtract-negative':{const a=num(t.left),b=num(t.right);check(cmp(b,Z)<0&&eq(sub(a,b),expected)&&eq(num(w.addend),neg(b))&&scalarAnswer(w.result,expected));break;}
@@ -101,15 +104,16 @@ function step(t,id,w,expected){require(obj(w),'INVALID_STEP');if(!METHODS[id].tr
   // polynomial coefficient witnesses and require structural target form.
   const before=get(s.analyse(expected,domain(t))),after=get(s.analyse(text(w.result),domain(t)));check(symEqual(expected,w.result,domain(t)));
   require(before.denominator.length===1&&after.denominator.length===1,'POLYNOMIAL_REQUIRED');
-  const ast=get(s.parseSymbolic(w.result)).ast;
-  function monomial(v){if(typeof v==='string'||typeof v==='number')return true;if(!Array.isArray(v))return false;const [o,...a]=v;return o==='Negate'?monomial(a[0]):o==='Multiply'?a.every(monomial):o==='Power'?a[0]==='x'&&typeof a[1]==='string'&&/^[0-8]$/.test(a[1]):false;}
+  const ast=get(s.parseSymbolic(w.result)).ast,original=get(s.parseSymbolic(expected)).ast;check(JSON.stringify(ast)!==JSON.stringify(original),'NO_TRANSFORMATION');
+  function atom(v){if(v==='x')return 'variable';if(typeof v==='string'&&/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v)||typeof v==='number')return 'number';if(!Array.isArray(v))return null;const [o,...a]=v;if(o==='Power'&&a[0]==='x'&&typeof a[1]==='string'&&/^[1-8]$/.test(a[1]))return 'variable';if(o==='Negate')return atom(a[0]);return null;}
+ function monomial(v){if(atom(v))return true;if(!Array.isArray(v)||v[0]!=='Multiply'||v.length!==3)return false;return (atom(v[1])==='number'&&atom(v[2])==='variable')||(atom(v[2])==='number'&&atom(v[1])==='variable');}
   function terms(v){return Array.isArray(v)&&['Add','Subtract'].includes(v[0])?v.slice(1).flatMap(terms):[v];}
-  if(w.operation==='factor'){check(Array.isArray(ast)&&ast[0]==='Multiply'&&ast.slice(1).some(x=>Array.isArray(x)&&['Add','Subtract'].includes(x[0])),'FACTORED_FORM_REQUIRED');}
+  if(w.operation==='factor'){check(Array.isArray(ast)&&ast[0]==='Multiply'&&ast.slice(1).some(x=>Array.isArray(x)&&['Add','Subtract'].includes(x[0])),'FACTORED_FORM_REQUIRED');const f=ast.slice(1).find(x=>!(Array.isArray(x)&&['Add','Subtract'].includes(x[0])));require(f!==undefined,'UNSUPPORTED_FACTOR_FORM');const model=get(s.analyse(f,domain(t)));if(model.numerator.length===1){const k=div(model.numerator[0],model.denominator[0]);check(!eq(k,Z)&&!eq(k,O)&&!eq(k,neg(O)),'TRIVIAL_FACTOR');}else require(model.denominator.length===1,'POLYNOMIAL_REQUIRED');}
   else{const ts=terms(ast);check(ts.every(monomial),'EXPANDED_FORM_REQUIRED');if(w.operation==='collect'){const degrees=ts.map(x=>get(s.analyse(x,domain(t))).numerator.length-1);check(new Set(degrees).size===degrees.length,'LIKE_TERMS_REMAIN');}}
   break;}
  case 'balance-add':case 'balance-subtract':case 'balance-multiply':case 'balance-divide':{
   const [a,b]=equationParts(expected),[c,d]=equationParts(w.result),k=text(w.operand),v=num(k),o={'balance-add':'Add','balance-subtract':'Subtract','balance-multiply':'Multiply','balance-divide':'Divide'}[w.operation];
-  if(['Multiply','Divide'].includes(o))require(nonzero(v),'NONZERO_BALANCE_OPERAND_REQUIRED');const kAst=get(s.parseSymbolic(k)).ast;
+  if(['Multiply','Divide'].includes(o)){require(nonzero(v),'NONZERO_BALANCE_OPERAND_REQUIRED');check(!eq(v,O),'NO_TRANSFORMATION');}else check(nonzero(v),'NO_TRANSFORMATION');const kAst=get(s.parseSymbolic(k)).ast;
   check(symEqual([o,a,kAst],c,domain(t))&&symEqual([o,b,kAst],d,domain(t))&&get(s.equivalentEquations(expected,w.result,domain(t))).equivalent,'EQUATION_BALANCE_VIOLATION');break;}
  case 'coordinate':check(eq(num(w.horizontal),expected[0])&&eq(num(w.vertical),expected[1])&&answer(t,id,w.result,expected));break;
  case 'ratio-share':{const weights=nums(t.weights),unit=div(num(t.total),sum(weights));check(eq(num(w.weightTotal),sum(weights))&&eq(num(w.unitShare),unit)&&answer(t,id,w.result,expected));break;}
