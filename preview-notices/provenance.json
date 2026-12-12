@@ -40,5 +40,12 @@
     "ref": "main",
     "path": "LICENSE",
     "blob": "91e9e3284a86a5b3bf92e98fa6d66ac9eabcbb9f"
+  },
+  {
+    "name": "tc39-relative-indexing",
+    "repo": "tc39/proposal-relative-indexing-method",
+    "ref": "master",
+    "path": "LICENSE",
+    "blob": "6a9d0caf2b7234e5f507e7d4817a83258d0988a7"
   }
 ]
