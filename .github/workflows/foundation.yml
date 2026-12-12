@@ -22,14 +22,8 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm install --global pnpm@10.11.0
-      - name: Generate candidate lock only if absent
-        run: |
-          if [ ! -f pnpm-lock.yaml ]; then
-            pnpm install --lockfile-only --no-frozen-lockfile
-            base64 -w 1024 pnpm-lock.yaml | sed 's/^/STUDOP_LOCK:/'
-            sha256sum pnpm-lock.yaml
-            echo 'LOCK_PENDING=true' >> "$GITHUB_ENV"
-          fi
+      - name: Require tracked lockfile
+        run: git ls-files --error-unmatch pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
@@ -64,6 +58,5 @@ jobs:
             pnpm-lock.yaml
             evidence-ci/
           retention-days: 7
-      - name: Require committed lock
-        if: always()
-        run: test "${LOCK_PENDING:-false}" = false
+      - name: Verify immutable lockfile
+        run: git diff --exit-code -- pnpm-lock.yaml
