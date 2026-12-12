@@ -44,13 +44,16 @@ window.probe={load,mathJSON:()=>ce.parse(input.getValue()).json,dispose:()=>{sce
   function event(observable,label){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error(label+' timeout')),15000);observable.addOnce(()=>{clearTimeout(timer);resolve();});});}
   const lost=event(engine.onContextLostObservable,'context loss');ext.loseContext();await lost;
   if(!gl.isContextLost())throw Error('Context did not become lost');
-  const restored=event(engine.onContextRestoredObservable,'context restoration');ext.restoreContext();await restored;
+  const restored=event(engine.onContextRestoredObservable,'context restoration');
+  // Browsers deliver loss asynchronously and require cancellation of the DOM event before restore.
+  await new Promise(r=>setTimeout(r,500));
+  ext.restoreContext();await restored;
   await scene.whenReadyAsync();const after=frame();
   return {initial,resized,recovery:{status:'PASS',after}};
 },async graphics(backend){
   try{
     if(backend==='webgpu'){if(!navigator.gpu)return {status:'UNSUPPORTED',reason:'navigator.gpu unavailable'};engine=new WebGPUEngine(canvas,{antialias:true});await engine.initAsync();}
-    else if(backend==='webgl2'){if(!canvas.getContext('webgl2'))return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};engine=new Engine(canvas,true,{preserveDrawingBuffer:true,doNotHandleContextLost:false});if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
+    else if(backend==='webgl2'){const gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true});if(!gl)return {status:'UNSUPPORTED',reason:'WebGL2 unavailable'};canvas.addEventListener('webglcontextlost',e=>e.preventDefault());engine=new Engine(gl,true,{preserveDrawingBuffer:true,doNotHandleContextLost:false});if(engine.webGLVersion!==2)throw Error('Not WebGL2');}
     else {canvas.hidden=true;renderState();return {status:'PASS',backend:'semantic',volume:Number(volume.textContent)};}
     scene=new Scene(engine);scene.clearColor=new Color4(0.1,0.15,0.2,1);
     const camera=new ArcRotateCamera('camera',Math.PI/3,Math.PI/3,10,Vector3.Zero(),scene);

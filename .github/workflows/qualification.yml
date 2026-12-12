@@ -27,7 +27,7 @@ jobs:
           mkdir -p evidence
           if [ ! -f package-lock.json ]; then
             npm install --ignore-scripts
-            base64 -w 1024 package-lock.json | sed 's/^/P02_LOCK:/'
+            base64 -w 4096 package-lock.json | sed 's/^/P02_LOCK:/'
             sha256sum package-lock.json
             echo 'P02_LOCK_PENDING=true' >> "$GITHUB_ENV"
           fi
