@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import {PublicFrame} from '../shell';
+export default function Page(){return <PublicFrame><section className="page-intro"><p className="eyebrow">STUDOP / INFORMATION</p><h1>About StudOp</h1></section><article className="card prose-card"><h2>Mathematics with clarity</h2><p>StudOp Release 1.0 is a proposed Year 7 Mathematics learning platform aligned to England&apos;s curriculum framework.</p><p>The nine-unit sequence and prerequisite bridge modules are provisional and require independent review before publication.</p><p>StudOp does not claim DfE endorsement or worldwide curriculum equivalence. This is an engineering preview.</p><Link className="button secondary" href="/">Return home</Link></article></PublicFrame>;}
