@@ -1,0 +1,2 @@
+# ADR 0002 — temporary development hosting
+Sponsor decision D-HOST-01: GitHub Pages free hosting for development, final provider chosen by Sponsor after development. Pages is public; deploy only explicitly authorised non-sensitive engineering previews. P02 must qualify project base paths, assets, offline scope and portability. No deployment in P01. Migrate before repository conversion to private if needed.

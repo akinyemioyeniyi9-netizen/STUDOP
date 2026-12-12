@@ -1,2 +1,4 @@
-# STUDOP
-StudOp is a next-generation interactive educational platform combining immersive 3D visualisation, gamification and mathematically validated teaching methods. Release 1.0 focuses on Year 7 Mathematics, aligned with England's National Curriculum and designed for global accessibility.
+# StudOp
+Engineering foundation for Year 7 Mathematics. No approved lessons or public deployment yet.
+
+Use the pinned Node and pnpm versions. Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`. Lockfile generation and qualification are outstanding until recorded in CI. Do not publish restricted material, credentials or learner data. See docs/governance.md.
