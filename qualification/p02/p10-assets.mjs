@@ -3,7 +3,7 @@ const assert=(v,code)=>{if(!v)throw Error(code);};
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const hash=async b=>hex(await crypto.subtle.digest('SHA-256',b));
 async function readBounded(name,max){
- const r=await fetch(new URL(name,location.href),{cache:'no-store',redirect:'error'});assert(r.ok&&r.body,'ASSET_FETCH_FAILED');const reader=r.body.getReader(),buf=new Uint8Array(max);let used=0;
+ const r=await fetch(new URL(name,location.href),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});assert(r.ok&&r.body,'ASSET_FETCH_FAILED');const reader=r.body.getReader(),buf=new Uint8Array(max);let used=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;assert(used+value.length<=max,'ASSET_SIZE_LIMIT');buf.set(value,used);used+=value.length;}}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
  return buf.slice(0,used).buffer;
 }
