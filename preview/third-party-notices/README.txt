@@ -1,0 +1,1 @@
+Third-party notices for the StudOp foundation candidate. Inventory includes installed build/test dependencies, not a claim that they are bundled. Original dependency licences remain in force. No native or test binaries may be published. Final bundle-level and content rights review is required before deployment.

@@ -1,0 +1,3140 @@
+[
+  {
+    "name": "@eslint-community/eslint-utils",
+    "version": "4.10.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/eslint-community/eslint-utils#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint-community/regexpp",
+    "version": "4.12.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/eslint-community/regexpp#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/config-array",
+    "version": "0.21.2",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/rewrite/tree/main/packages/config-array#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/config-helpers",
+    "version": "0.4.2",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/rewrite/tree/main/packages/config-helpers#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/core",
+    "version": "0.17.0",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/rewrite/tree/main/packages/core#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/eslintrc",
+    "version": "3.3.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/eslint/eslintrc#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/js",
+    "version": "9.39.1",
+    "licence": "MIT",
+    "homepage": "https://eslint.org",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/object-schema",
+    "version": "2.1.7",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/rewrite/tree/main/packages/object-schema#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/plugin-kit",
+    "version": "0.4.1",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/rewrite/tree/main/packages/plugin-kit#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@humanfs/core",
+    "version": "0.19.2",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/humanwhocodes/humanfs#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@humanfs/node",
+    "version": "0.16.8",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/humanwhocodes/humanfs#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@humanfs/types",
+    "version": "0.15.0",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/humanwhocodes/humanfs#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@humanwhocodes/module-importer",
+    "version": "1.0.1",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/humanwhocodes/module-importer#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@humanwhocodes/retry",
+    "version": "0.4.3",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/humanwhocodes/retry#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@img/colour",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/lovell/colour#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "@img/sharp-libvips-linux-x64",
+    "version": "1.3.4",
+    "licence": "LGPL-3.0-or-later",
+    "homepage": "https://sharp.pixelplumbing.com",
+    "disposition": "build/test only; redistribution forbidden until separately reviewed",
+    "notices": []
+  },
+  {
+    "name": "@img/sharp-libvips-linuxmusl-x64",
+    "version": "1.3.4",
+    "licence": "LGPL-3.0-or-later",
+    "homepage": "https://sharp.pixelplumbing.com",
+    "disposition": "build/test only; redistribution forbidden until separately reviewed",
+    "notices": []
+  },
+  {
+    "name": "@img/sharp-linux-x64",
+    "version": "0.35.5",
+    "licence": "Apache-2.0",
+    "homepage": "https://sharp.pixelplumbing.com",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@img/sharp-linuxmusl-x64",
+    "version": "0.35.5",
+    "licence": "Apache-2.0",
+    "homepage": "https://sharp.pixelplumbing.com",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@isaacs/nonrecursive-glob-match",
+    "version": "1.1.0",
+    "licence": "BlueOak-1.0.0",
+    "homepage": null,
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "@next/env",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/next.js#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@next/eslint-plugin-next",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/next.js#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@next/swc-linux-x64-gnu",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/next.js#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@next/swc-linux-x64-musl",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/next.js#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@nodelib/fs.scandir",
+    "version": "2.1.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/nodelib/nodelib/tree/master#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@nodelib/fs.stat",
+    "version": "2.0.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/nodelib/nodelib/tree/master#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@nodelib/fs.walk",
+    "version": "1.2.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/nodelib/nodelib/tree/master#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@nolyfill/is-core-module",
+    "version": "1.0.39",
+    "licence": "MIT",
+    "homepage": "https://github.com/SukkaW/nolyfill#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@rtsao/scc",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/rtsao/scc#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@rushstack/eslint-patch",
+    "version": "1.16.1",
+    "licence": "MIT",
+    "homepage": "https://rushstack.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@swc/helpers",
+    "version": "0.5.15",
+    "licence": "Apache-2.0",
+    "homepage": "https://swc.rs",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@types/json-schema",
+    "version": "7.0.15",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/json-schema",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@types/json5",
+    "version": "0.0.29",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@types/node",
+    "version": "22.15.30",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@types/react",
+    "version": "19.1.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@types/react-dom",
+    "version": "19.1.6",
+    "licence": "MIT",
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/eslint-plugin",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io/packages/eslint-plugin/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/parser",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io/packages/parser/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/project-service",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/scope-manager",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io/packages/scope-manager/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/tsconfig-utils",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/type-utils",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/types",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/typescript-estree",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io/packages/typescript-estree/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/utils",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io/packages/utils/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@typescript-eslint/visitor-keys",
+    "version": "8.75.0",
+    "licence": "MIT",
+    "homepage": "https://typescript-eslint.io",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@unrs/resolver-binding-linux-x64-gnu",
+    "version": "1.13.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/unrs/unrs-resolver",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "@unrs/resolver-binding-linux-x64-musl",
+    "version": "1.13.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/unrs/unrs-resolver",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "acorn",
+    "version": "8.19.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/acornjs/acorn",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "acorn-jsx",
+    "version": "5.3.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/acornjs/acorn-jsx",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ajv",
+    "version": "6.15.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ajv-validator/ajv",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ansi-styles",
+    "version": "4.3.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/chalk/ansi-styles#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "argparse",
+    "version": "2.0.1",
+    "licence": "Python-2.0",
+    "homepage": "https://github.com/nodeca/argparse#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "aria-query",
+    "version": "5.3.2",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/A11yance/aria-query#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array-buffer-byte-length",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/array-buffer-byte-length#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array-includes",
+    "version": "3.2.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/array-includes#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array.prototype.findlast",
+    "version": "1.2.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Array.prototype.findLast#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array.prototype.findlastindex",
+    "version": "1.2.6",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Array.prototype.findLastIndex#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array.prototype.flat",
+    "version": "1.3.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Array.prototype.flat#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array.prototype.flatmap",
+    "version": "1.3.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Array.prototype.flatMap#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "array.prototype.tosorted",
+    "version": "1.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Array.prototype.toSorted#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "arraybuffer.prototype.slice",
+    "version": "1.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/ArrayBuffer.prototype.slice#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ast-types-flow",
+    "version": "0.0.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/kyldvs/ast-types-flow#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "async-function",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/async-function#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "available-typed-arrays",
+    "version": "1.0.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/available-typed-arrays#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "axe-core",
+    "version": "4.14.1",
+    "licence": "MPL-2.0",
+    "homepage": "https://www.deque.com/axe/",
+    "disposition": "build/test only; redistribution forbidden until separately reviewed",
+    "notices": [
+      "LICENSE",
+      "LICENSE-3RD-PARTY.txt"
+    ]
+  },
+  {
+    "name": "axobject-query",
+    "version": "4.1.0",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/A11yance/axobject-query#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "balanced-match",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/juliangruber/balanced-match#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "balanced-match",
+    "version": "4.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/juliangruber/balanced-match#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "brace-expansion",
+    "version": "1.1.22",
+    "licence": "MIT",
+    "homepage": "https://github.com/juliangruber/brace-expansion#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "brace-expansion",
+    "version": "5.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/juliangruber/brace-expansion#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "braces",
+    "version": "3.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/braces",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "call-bind",
+    "version": "1.0.9",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/call-bind#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "call-bind-apply-helpers",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/call-bind-apply-helpers#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "call-bound",
+    "version": "1.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/call-bound#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "callsites",
+    "version": "3.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/callsites#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "caniuse-lite",
+    "version": "1.0.30001832",
+    "licence": "CC-BY-4.0",
+    "homepage": "https://github.com/browserslist/caniuse-lite#readme",
+    "disposition": "build/test only; redistribution forbidden until separately reviewed",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "chalk",
+    "version": "4.1.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/chalk/chalk#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "client-only",
+    "version": "0.0.1",
+    "licence": "MIT",
+    "homepage": "https://reactjs.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "color-convert",
+    "version": "2.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/Qix-/color-convert#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "color-name",
+    "version": "1.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/colorjs/color-name",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "concat-map",
+    "version": "0.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/substack/node-concat-map#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "cross-spawn",
+    "version": "7.1.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/moxystudio/node-cross-spawn",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "csstype",
+    "version": "3.2.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/frenic/csstype#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "damerau-levenshtein",
+    "version": "1.0.8",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/tad-lispy/node-damerau-levenshtein#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "data-view-buffer",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/data-view-buffer#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "data-view-byte-length",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/data-view-byte-length#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "data-view-byte-offset",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/data-view-byte-offset#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "debug",
+    "version": "3.2.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/debug-js/debug#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "debug",
+    "version": "4.4.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/debug-js/debug#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "deep-is",
+    "version": "0.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/thlorenz/deep-is#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "define-data-property",
+    "version": "1.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/define-data-property#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "define-properties",
+    "version": "1.2.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/define-properties#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/lovell/detect-libc#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "doctrine",
+    "version": "2.1.0",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/doctrine",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE",
+      "LICENSE.closure-compiler",
+      "LICENSE.esprima"
+    ]
+  },
+  {
+    "name": "dunder-proto",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/dunder-proto#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "emoji-regex",
+    "version": "9.2.2",
+    "licence": "MIT",
+    "homepage": "https://mths.be/emoji-regex",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "es-abstract",
+    "version": "1.24.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-abstract#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-abstract-get",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-abstract-get#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-define-property",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-define-property#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-errors",
+    "version": "1.3.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-errors#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-iterator-helpers",
+    "version": "1.4.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/iterator-helpers#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-object-atoms",
+    "version": "1.1.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-object-atoms#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-set-tostringtag",
+    "version": "2.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/es-set-tostringtag#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-shim-unscopables",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-shim-unscopables#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "es-to-primitive",
+    "version": "1.3.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/es-to-primitive#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "escape-string-regexp",
+    "version": "4.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/escape-string-regexp#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "eslint",
+    "version": "9.39.1",
+    "licence": "MIT",
+    "homepage": "https://eslint.org",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-config-next",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://nextjs.org/docs/app/api-reference/config/eslint",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "eslint-import-resolver-node",
+    "version": "0.3.10",
+    "licence": "MIT",
+    "homepage": "https://github.com/import-js/eslint-plugin-import",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-import-resolver-typescript",
+    "version": "3.10.1",
+    "licence": "ISC",
+    "homepage": "https://github.com/import-js/eslint-import-resolver-typescript#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-module-utils",
+    "version": "2.14.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/import-js/eslint-plugin-import#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-plugin-import",
+    "version": "2.32.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/import-js/eslint-plugin-import",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-plugin-jsx-a11y",
+    "version": "6.10.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "eslint-plugin-react",
+    "version": "7.37.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/jsx-eslint/eslint-plugin-react",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-plugin-react-hooks",
+    "version": "5.2.0",
+    "licence": "MIT",
+    "homepage": "https://react.dev/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-scope",
+    "version": "8.4.0",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/eslint/js/blob/main/packages/eslint-scope/README.md",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-visitor-keys",
+    "version": "3.4.3",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-visitor-keys",
+    "version": "4.2.1",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-visitor-keys",
+    "version": "5.0.1",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "espree",
+    "version": "10.4.0",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/eslint/js/blob/main/packages/espree/README.md",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "esquery",
+    "version": "1.7.0",
+    "licence": "BSD-3-Clause",
+    "homepage": "https://github.com/estools/esquery/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license.txt"
+    ]
+  },
+  {
+    "name": "esrecurse",
+    "version": "4.3.0",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/estools/esrecurse",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "estraverse",
+    "version": "5.3.0",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/estools/estraverse",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "esutils",
+    "version": "2.0.3",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/estools/esutils",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/epoberezkin/fast-deep-equal#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fast-glob",
+    "version": "3.3.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/mrmlnc/fast-glob#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fast-json-stable-stringify",
+    "version": "2.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/epoberezkin/fast-json-stable-stringify",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fast-levenshtein",
+    "version": "2.0.6",
+    "licence": "MIT",
+    "homepage": "https://github.com/hiddentao/fast-levenshtein#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "fastq",
+    "version": "1.20.3",
+    "licence": "ISC",
+    "homepage": "https://github.com/mcollina/fastq#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fdir",
+    "version": "6.5.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/thecodrr/fdir#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "file-entry-cache",
+    "version": "8.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/jaredwray/file-entry-cache#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fill-range",
+    "version": "7.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/jonschlinkert/fill-range",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "find-up",
+    "version": "5.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/find-up#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "flat-cache",
+    "version": "4.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/jaredwray/flat-cache#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "flatted",
+    "version": "3.6.1",
+    "licence": "ISC",
+    "homepage": "https://github.com/WebReflection/flatted#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "for-each",
+    "version": "0.3.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/Raynos/for-each",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "function-bind",
+    "version": "1.1.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/Raynos/function-bind",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "function.prototype.name",
+    "version": "1.2.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Function.prototype.name#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "functions-have-names",
+    "version": "1.2.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/functions-have-names#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "generator-function",
+    "version": "2.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/TimothyGu/generator-function#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "get-intrinsic",
+    "version": "1.3.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/get-intrinsic#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "get-proto",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/get-proto#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "get-symbol-description",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/get-symbol-description#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "get-tsconfig",
+    "version": "4.14.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/privatenumber/get-tsconfig#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "glob-parent",
+    "version": "5.1.2",
+    "licence": "ISC",
+    "homepage": "https://github.com/gulpjs/glob-parent#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "glob-parent",
+    "version": "6.0.2",
+    "licence": "ISC",
+    "homepage": "https://github.com/gulpjs/glob-parent#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "globals",
+    "version": "14.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/globals#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "globalthis",
+    "version": "1.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/System.global#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "gopd",
+    "version": "1.2.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/gopd#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "has-bigints",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/has-bigints#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "has-flag",
+    "version": "4.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/has-flag#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "has-property-descriptors",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/has-property-descriptors#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "has-proto",
+    "version": "1.2.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/has-proto#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "has-symbols",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/has-symbols#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "has-tostringtag",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/has-tostringtag#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "hasown",
+    "version": "2.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/hasOwn#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ignore",
+    "version": "5.3.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/kaelzhang/node-ignore#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "ignore",
+    "version": "7.0.17",
+    "licence": "MIT",
+    "homepage": "https://github.com/kaelzhang/node-ignore#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "import-fresh",
+    "version": "3.3.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/import-fresh#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "imurmurhash",
+    "version": "0.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/jensyt/imurmurhash-js",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "internal-slot",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/internal-slot#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-array-buffer",
+    "version": "3.0.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-array-buffer#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-async-function",
+    "version": "2.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-async-function#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-bigint",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-bigint#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-boolean-object",
+    "version": "1.2.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-boolean-object#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-bun-module",
+    "version": "2.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/SunsetTechuila/is-bun-module",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-callable",
+    "version": "1.2.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-callable#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-core-module",
+    "version": "2.18.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-core-module",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-data-view",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-data-view#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-date-object",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-date-object#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-document.all",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-document.all#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-extglob",
+    "version": "2.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/jonschlinkert/is-extglob",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-finalizationregistry",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-finalizationregistry#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-generator-function",
+    "version": "1.1.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-generator-function#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-glob",
+    "version": "4.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/is-glob",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-map",
+    "version": "2.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-map#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-negative-zero",
+    "version": "2.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-negative-zero",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-number",
+    "version": "7.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/jonschlinkert/is-number",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-number-object",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-number-object#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-regex",
+    "version": "1.2.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-regex",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-set",
+    "version": "2.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-set#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-shared-array-buffer",
+    "version": "1.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-shared-array-buffer#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-string",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-string#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-symbol",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-symbol#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-typed-array",
+    "version": "1.1.15",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-typed-array#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-weakmap",
+    "version": "2.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-weakmap#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-weakref",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-weakref#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "is-weakset",
+    "version": "2.0.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/is-weakset#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "isarray",
+    "version": "2.0.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/juliangruber/isarray",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "isexe",
+    "version": "2.0.0",
+    "licence": "ISC",
+    "homepage": "https://github.com/isaacs/isexe#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "iterator.prototype",
+    "version": "1.1.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/Iterator.prototype#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "js-tokens",
+    "version": "4.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/lydell/js-tokens#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "js-yaml",
+    "version": "4.3.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/nodeca/js-yaml#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "json-buffer",
+    "version": "3.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/dominictarr/json-buffer",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "json-schema-traverse",
+    "version": "0.4.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/epoberezkin/json-schema-traverse#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "json-stable-stringify-without-jsonify",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/samn/json-stable-stringify",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "json5",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "http://json5.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "jsx-ast-utils",
+    "version": "3.3.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/jsx-eslint/jsx-ast-utils#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "keyv",
+    "version": "4.5.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/jaredwray/keyv",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "language-subtag-registry",
+    "version": "0.3.23",
+    "licence": "CC0-1.0",
+    "homepage": "https://github.com/mattcg/language-subtag-registry",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "language-tags",
+    "version": "1.0.9",
+    "licence": "MIT",
+    "homepage": "https://github.com/mattcg/language-tags",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "levn",
+    "version": "0.4.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/gkz/levn",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "locate-path",
+    "version": "6.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/locate-path#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "lodash.merge",
+    "version": "4.6.2",
+    "licence": "MIT",
+    "homepage": "https://lodash.com/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "loose-envify",
+    "version": "1.4.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/zertosh/loose-envify",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "math-intrinsics",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/math-intrinsics#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "merge2",
+    "version": "1.4.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/teambition/merge2",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "micromatch",
+    "version": "4.0.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/micromatch",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "minimatch",
+    "version": "11.0.12",
+    "licence": "BlueOak-1.0.0",
+    "homepage": "https://github.com/isaacs/minimatch#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "minimatch",
+    "version": "3.1.5",
+    "licence": "ISC",
+    "homepage": "https://github.com/isaacs/minimatch#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "minimist",
+    "version": "1.2.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/minimistjs/minimist",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ms",
+    "version": "2.1.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/ms#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license.md"
+    ]
+  },
+  {
+    "name": "nanoid",
+    "version": "3.3.20",
+    "licence": "MIT",
+    "homepage": "https://github.com/ai/nanoid#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "napi-postinstall",
+    "version": "0.3.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/un-ts/napi-postinstall#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "natural-compare",
+    "version": "1.4.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/litejs/natural-compare-lite#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "next",
+    "version": "15.5.29",
+    "licence": "MIT",
+    "homepage": "https://nextjs.org",
+    "disposition": "direct runtime candidate",
+    "notices": [
+      "license.md",
+      "dist/compiled/@ampproject/toolbox-optimizer/LICENSE",
+      "dist/compiled/@babel/runtime/LICENSE",
+      "dist/compiled/@napi-rs/triples/LICENSE",
+      "dist/compiled/@opentelemetry/api/LICENSE",
+      "dist/compiled/@vercel/nft/LICENSE",
+      "dist/compiled/@vercel/og/LICENSE",
+      "dist/compiled/@vercel/og/satori/LICENSE",
+      "dist/compiled/acorn/LICENSE",
+      "dist/compiled/anser/LICENSE",
+      "dist/compiled/assert/LICENSE",
+      "dist/compiled/babel/LICENSE",
+      "dist/compiled/babel-code-frame/LICENSE",
+      "dist/compiled/browserify-zlib/LICENSE",
+      "dist/compiled/browserslist/LICENSE",
+      "dist/compiled/buffer/LICENSE",
+      "dist/compiled/busboy/LICENSE",
+      "dist/compiled/bytes/LICENSE",
+      "dist/compiled/ci-info/LICENSE",
+      "dist/compiled/cli-select/LICENSE",
+      "dist/compiled/commander/LICENSE",
+      "dist/compiled/comment-json/LICENSE",
+      "dist/compiled/compression/LICENSE",
+      "dist/compiled/conf/LICENSE",
+      "dist/compiled/content-disposition/LICENSE",
+      "dist/compiled/content-type/LICENSE",
+      "dist/compiled/cookie/LICENSE",
+      "dist/compiled/cross-spawn/LICENSE",
+      "dist/compiled/crypto-browserify/LICENSE",
+      "dist/compiled/debug/LICENSE",
+      "dist/compiled/devalue/LICENSE",
+      "dist/compiled/events/LICENSE",
+      "dist/compiled/find-up/LICENSE",
+      "dist/compiled/fresh/LICENSE",
+      "dist/compiled/glob/LICENSE",
+      "dist/compiled/gzip-size/LICENSE",
+      "dist/compiled/hash.js/sha256/LICENSE",
+      "dist/compiled/http-proxy/LICENSE",
+      "dist/compiled/https-browserify/LICENSE",
+      "dist/compiled/ignore-loader/LICENSE",
+      "dist/compiled/image-size/LICENSE",
+      "dist/compiled/is-docker/LICENSE",
+      "dist/compiled/is-wsl/LICENSE",
+      "dist/compiled/jest-worker/LICENSE",
+      "dist/compiled/jsonwebtoken/LICENSE",
+      "dist/compiled/loader-runner/LICENSE",
+      "dist/compiled/loader-utils2/LICENSE",
+      "dist/compiled/loader-utils3/LICENSE",
+      "dist/compiled/lodash.curry/LICENSE",
+      "dist/compiled/lru-cache/LICENSE",
+      "dist/compiled/mini-css-extract-plugin/LICENSE",
+      "dist/compiled/nanoid/LICENSE",
+      "dist/compiled/native-url/LICENSE",
+      "dist/compiled/neo-async/LICENSE",
+      "dist/compiled/node-html-parser/LICENSE",
+      "dist/compiled/ora/LICENSE",
+      "dist/compiled/os-browserify/LICENSE",
+      "dist/compiled/p-limit/LICENSE",
+      "dist/compiled/p-queue/LICENSE",
+      "dist/compiled/path-browserify/LICENSE",
+      "dist/compiled/path-to-regexp/LICENSE",
+      "dist/compiled/picomatch/LICENSE",
+      "dist/compiled/postcss-flexbugs-fixes/LICENSE",
+      "dist/compiled/postcss-modules-extract-imports/LICENSE",
+      "dist/compiled/postcss-modules-local-by-default/LICENSE",
+      "dist/compiled/postcss-modules-scope/LICENSE",
+      "dist/compiled/postcss-modules-values/LICENSE",
+      "dist/compiled/postcss-safe-parser/LICENSE",
+      "dist/compiled/postcss-scss/LICENSE",
+      "dist/compiled/postcss-value-parser/LICENSE",
+      "dist/compiled/process/LICENSE",
+      "dist/compiled/raw-body/LICENSE",
+      "dist/compiled/react/LICENSE",
+      "dist/compiled/react-dom/LICENSE",
+      "dist/compiled/react-dom-experimental/LICENSE",
+      "dist/compiled/react-experimental/LICENSE",
+      "dist/compiled/react-is/LICENSE",
+      "dist/compiled/react-refresh/LICENSE",
+      "dist/compiled/react-server-dom-turbopack/LICENSE",
+      "dist/compiled/react-server-dom-turbopack-experimental/LICENSE",
+      "dist/compiled/react-server-dom-webpack/LICENSE",
+      "dist/compiled/react-server-dom-webpack-experimental/LICENSE",
+      "dist/compiled/regenerator-runtime/LICENSE",
+      "dist/compiled/safe-stable-stringify/LICENSE",
+      "dist/compiled/sass-loader/LICENSE",
+      "dist/compiled/scheduler/LICENSE",
+      "dist/compiled/scheduler-experimental/LICENSE",
+      "dist/compiled/schema-utils2/LICENSE",
+      "dist/compiled/schema-utils3/LICENSE",
+      "dist/compiled/semver/LICENSE",
+      "dist/compiled/send/LICENSE",
+      "dist/compiled/shell-quote/LICENSE",
+      "dist/compiled/source-map/LICENSE",
+      "dist/compiled/source-map08/LICENSE",
+      "dist/compiled/stacktrace-parser/LICENSE",
+      "dist/compiled/stream-browserify/LICENSE",
+      "dist/compiled/stream-http/LICENSE",
+      "dist/compiled/string_decoder/LICENSE",
+      "dist/compiled/strip-ansi/LICENSE",
+      "dist/compiled/tar/LICENSE",
+      "dist/compiled/terser/LICENSE",
+      "dist/compiled/text-table/LICENSE",
+      "dist/compiled/tty-browserify/LICENSE",
+      "dist/compiled/util/LICENSE",
+      "dist/compiled/vm-browserify/LICENSE",
+      "dist/compiled/watchpack/LICENSE",
+      "dist/compiled/web-vitals/LICENSE",
+      "dist/compiled/web-vitals-attribution/LICENSE",
+      "dist/compiled/webpack/LICENSE",
+      "dist/compiled/webpack-sources1/LICENSE",
+      "dist/compiled/webpack-sources3/LICENSE",
+      "dist/compiled/ws/LICENSE",
+      "dist/compiled/zod/LICENSE",
+      "dist/compiled/zod-validation-error/LICENSE"
+    ]
+  },
+  {
+    "name": "node-exports-info",
+    "version": "1.6.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/node-exports-info#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object-assign",
+    "version": "4.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/object-assign#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "object-inspect",
+    "version": "1.14.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/object-inspect",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object-keys",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/object-keys#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object.assign",
+    "version": "4.1.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/object.assign#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object.entries",
+    "version": "1.1.9",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Object.entries#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object.fromentries",
+    "version": "2.0.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Object.fromEntries#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object.groupby",
+    "version": "1.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Object.groupBy#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "object.values",
+    "version": "1.2.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Object.values#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "optionator",
+    "version": "0.9.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/gkz/optionator",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "own-keys",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/own-keys#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "p-limit",
+    "version": "3.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/p-limit#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "p-locate",
+    "version": "5.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/p-locate#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "parent-module",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/parent-module#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "path-exists",
+    "version": "4.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/path-exists#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "path-key",
+    "version": "3.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/path-key#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "path-parse",
+    "version": "1.0.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/jbgutierrez/path-parse#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "licence": "ISC",
+    "homepage": "https://github.com/alexeyraspopov/picocolors#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "picomatch",
+    "version": "2.3.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/picomatch",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/picomatch",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "possible-typed-array-names",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/possible-typed-array-names#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.23",
+    "licence": "MIT",
+    "homepage": "https://postcss.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "prelude-ls",
+    "version": "1.2.1",
+    "licence": "MIT",
+    "homepage": "http://preludels.com",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "prop-types",
+    "version": "15.8.1",
+    "licence": "MIT",
+    "homepage": "https://facebook.github.io/react/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "punycode",
+    "version": "2.3.1",
+    "licence": "MIT",
+    "homepage": "https://mths.be/punycode",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "queue-microtask",
+    "version": "1.2.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/feross/queue-microtask",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "react",
+    "version": "19.1.5",
+    "licence": "MIT",
+    "homepage": "https://react.dev/",
+    "disposition": "direct runtime candidate",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "19.1.5",
+    "licence": "MIT",
+    "homepage": "https://react.dev/",
+    "disposition": "direct runtime candidate",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "react-is",
+    "version": "16.13.1",
+    "licence": "MIT",
+    "homepage": "https://reactjs.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "reflect.getprototypeof",
+    "version": "1.0.10",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/Reflect.getPrototypeOf",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "regexp.prototype.flags",
+    "version": "1.5.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/RegExp.prototype.flags#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "resolve",
+    "version": "2.0.0-next.7",
+    "licence": "MIT",
+    "homepage": "https://github.com/browserify/resolve#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "resolve-from",
+    "version": "4.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/resolve-from#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "resolve-pkg-maps",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/privatenumber/resolve-pkg-maps#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "reusify",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/mcollina/reusify#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "run-parallel",
+    "version": "1.2.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/feross/run-parallel",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "safe-array-concat",
+    "version": "1.1.4",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/safe-array-concat#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "safe-push-apply",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/safe-push-apply#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "safe-regex-test",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/safe-regex-test#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "scheduler",
+    "version": "0.26.0",
+    "licence": "MIT",
+    "homepage": "https://react.dev/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "semver",
+    "version": "6.3.2",
+    "licence": "ISC",
+    "homepage": "https://github.com/npm/node-semver#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "semver",
+    "version": "7.8.6",
+    "licence": "ISC",
+    "homepage": "https://github.com/npm/node-semver#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "set-function-length",
+    "version": "1.2.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/set-function-length#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "set-function-name",
+    "version": "2.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/set-function-name#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "set-proto",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/set-proto#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "sharp",
+    "version": "0.35.5",
+    "licence": "Apache-2.0",
+    "homepage": "https://sharp.pixelplumbing.com",
+    "disposition": "build/test only; redistribution forbidden until separately reviewed",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "shebang-command",
+    "version": "2.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/kevva/shebang-command#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "shebang-regex",
+    "version": "3.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/shebang-regex#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "side-channel",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/side-channel#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "side-channel-list",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/side-channel-list#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "side-channel-map",
+    "version": "1.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/side-channel-map#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "side-channel-weakmap",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/side-channel-weakmap#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "licence": "BSD-3-Clause",
+    "homepage": "https://github.com/7rulnik/source-map-js",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "stable-hash",
+    "version": "0.0.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/shuding/stable-hash#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": []
+  },
+  {
+    "name": "stop-iteration-iterator",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/stop-iteration-iterator#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "string.prototype.includes",
+    "version": "2.0.1",
+    "licence": "MIT",
+    "homepage": "https://mths.be/includes",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "string.prototype.matchall",
+    "version": "4.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/String.prototype.matchAll#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "string.prototype.repeat",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://mths.be/repeat",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "string.prototype.trim",
+    "version": "1.2.11",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/String.prototype.trim#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "string.prototype.trimend",
+    "version": "1.0.10",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/String.prototype.trimEnd#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "string.prototype.trimstart",
+    "version": "1.0.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/es-shims/String.prototype.trimStart#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "strip-bom",
+    "version": "3.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/strip-bom#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "strip-json-comments",
+    "version": "3.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/strip-json-comments#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "styled-jsx",
+    "version": "5.1.6",
+    "licence": "MIT",
+    "homepage": "https://github.com/vercel/styled-jsx#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license.md"
+    ]
+  },
+  {
+    "name": "supports-color",
+    "version": "7.2.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/chalk/supports-color#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  },
+  {
+    "name": "supports-preserve-symlinks-flag",
+    "version": "1.0.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/node-supports-preserve-symlinks-flag#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "licence": "MIT",
+    "homepage": "https://superchupu.dev/tinyglobby",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "to-regex-range",
+    "version": "5.0.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/micromatch/to-regex-range",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ts-api-utils",
+    "version": "2.5.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/JoshuaKGoldberg/ts-api-utils#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "tsconfig-paths",
+    "version": "3.15.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/dividab/tsconfig-paths#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "licence": "0BSD",
+    "homepage": "https://www.typescriptlang.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "type-check",
+    "version": "0.4.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/gkz/type-check",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "typed-array-buffer",
+    "version": "1.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/typed-array-buffer#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "typed-array-byte-length",
+    "version": "1.0.3",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/typed-array-byte-length#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "typed-array-byte-offset",
+    "version": "1.0.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/typed-array-byte-offset#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "typed-array-length",
+    "version": "1.0.8",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/typed-array-length#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "typescript",
+    "version": "5.9.3",
+    "licence": "Apache-2.0",
+    "homepage": "https://www.typescriptlang.org/",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "unbox-primitive",
+    "version": "1.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/ljharb/unbox-primitive#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "undici-types",
+    "version": "6.21.0",
+    "licence": "MIT",
+    "homepage": "https://undici.nodejs.org",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "unrs-resolver",
+    "version": "1.13.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/unrs/unrs-resolver",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "uri-js",
+    "version": "4.4.1",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/garycourt/uri-js",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "which",
+    "version": "2.0.2",
+    "licence": "ISC",
+    "homepage": "https://github.com/isaacs/node-which#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "which-boxed-primitive",
+    "version": "1.1.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/which-boxed-primitive#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "which-builtin-type",
+    "version": "1.2.1",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/which-builtin-type#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "which-collection",
+    "version": "1.0.2",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/which-collection#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "which-typed-array",
+    "version": "1.1.24",
+    "licence": "MIT",
+    "homepage": "https://github.com/inspect-js/which-typed-array#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "word-wrap",
+    "version": "1.2.5",
+    "licence": "MIT",
+    "homepage": "https://github.com/jonschlinkert/word-wrap",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "yocto-queue",
+    "version": "0.1.0",
+    "licence": "MIT",
+    "homepage": "https://github.com/sindresorhus/yocto-queue#readme",
+    "disposition": "transitive; final bundle scope review required",
+    "notices": [
+      "license"
+    ]
+  }
+]

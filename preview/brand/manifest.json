@@ -1,0 +1,98 @@
+{
+  "revision": "STD-004 v1.1 / supplied approved derivative assets",
+  "source": "Sponsor Drive asset package 1LoIR_ttMqsK6vUEgS_xHXxx2_OpmBH7R",
+  "rights": "Sponsor-approved website identity; trademark and final public redistribution clearance outstanding; no alteration to supplied bytes.",
+  "assets": [
+    {
+      "file": "primary-horizontal-light.svg",
+      "gitBlob": "e2e1df0ffbebddf1c535496e36adc40c344bb848",
+      "sha256": "0162e4b071b083ec59a33339d209e4763991c61e1d97998a712905bfa0c57c62",
+      "dimensions": "1970×620",
+      "usage": "primary-horizontal-light"
+    },
+    {
+      "file": "primary-horizontal-dark.svg",
+      "gitBlob": "e2f7ca361f3fff20d69927d9895f5eac8d8696ec",
+      "sha256": "d74806f20cfa62906d00c8478a5c697a32b4b695a9b43c2c581baffa6b7c0030",
+      "dimensions": "1970×620",
+      "usage": "primary-horizontal-dark"
+    },
+    {
+      "file": "primary-horizontal-light-1280.png",
+      "gitBlob": "73140cb14fa36d1f6e474c99fd67596e001fb29b",
+      "sha256": "228ecdd6db2dba66c90b88b25631e409888daafc32dec364462b9b465512417d",
+      "dimensions": "1280×403",
+      "usage": "primary-horizontal-light-1280"
+    },
+    {
+      "file": "primary-horizontal-light-1280.webp",
+      "gitBlob": "ae09d657d0758d55c0ee00a8a8aac66c8a17cdc2",
+      "sha256": "d19b3b2cfd49c49ac602ca537213eb5169a46c050a4ee150017365b4322efb46",
+      "dimensions": "1280×403",
+      "usage": "primary-horizontal-light-1280"
+    },
+    {
+      "file": "emblem-light.svg",
+      "gitBlob": "6da3bcf1438387428811e1820090a21ed35ce3ce",
+      "sha256": "b586ea1c4b53f7a79a9caebaece5f9a4e468ff991fb2fcaa29f0c68d691da826",
+      "dimensions": "600×580",
+      "usage": "emblem-light"
+    },
+    {
+      "file": "emblem-dark.svg",
+      "gitBlob": "f2a07e05bfc98508c993693a8aecdb70319d76de",
+      "sha256": "a44a0648c15e32890c04b3851dbd53122591f43fd13fec0af8d9f9d7dda06d11",
+      "dimensions": "600×580",
+      "usage": "emblem-dark"
+    },
+    {
+      "file": "stacked-light.svg",
+      "gitBlob": "cded74d6d3d211723fcb5438d2348d5bdf97ecbc",
+      "sha256": "fa555ce9fb8c69adace1595b2f48916e5dfd868a0129596ced032567cc7774a5",
+      "dimensions": "760×676",
+      "usage": "stacked-light"
+    },
+    {
+      "file": "primary-horizontal-mono-black.svg",
+      "gitBlob": "815736ccf7baaa63e0c9a942928af93ba1fd6d2c",
+      "sha256": "faa46055c5a3bbc9c89cb5544a5d332ce82296d32d04cb9a8d559d3e7a6859b3",
+      "dimensions": "1970×620",
+      "usage": "primary-horizontal-mono-black"
+    },
+    {
+      "file": "primary-horizontal-mono-white.svg",
+      "gitBlob": "1cc61de3044358975fb9c281dcf54148c3d26a2e",
+      "sha256": "22be01810adf777e09e5d9246475c079967314aa218e5c3aa84dbe2c85ea9b7b",
+      "dimensions": "1970×620",
+      "usage": "primary-horizontal-mono-white"
+    },
+    {
+      "file": "favicon.svg",
+      "gitBlob": "3d00607884fcd1fe9a78188487bbd2ad3c306efa",
+      "sha256": "c6f8ec5965becb422434fcfe339ae0773aacd1dd96efeede56977c8821bdf9fc",
+      "dimensions": "512×512",
+      "usage": "favicon"
+    },
+    {
+      "file": "favicon.ico",
+      "gitBlob": "84a218ce6df6ddd673fe59867b4aa7b0436a7106",
+      "sha256": "d9245c820001ff2624c1be8434d340cfed87e7bde141bd715a7daf49dfa20f63",
+      "dimensions": "48×48 (largest)",
+      "usage": "favicon"
+    },
+    {
+      "file": "app-icon-180.png",
+      "gitBlob": "dd580f502534eadb03b49a625a039db2ed284cad",
+      "sha256": "2d59f3036f4b0a6c0bb3a8e40b0976eb65fa9f76d2002b0340b62f43839ca555",
+      "dimensions": "180×180",
+      "usage": "app-icon-180"
+    },
+    {
+      "file": "app-icon-512.png",
+      "gitBlob": "8f5529672603cfce6e225c616b8ff06bded6d4f9",
+      "sha256": "08b32182461d8352b31809a78f1be92c7aed0f71611e5544614816e1c117dc33",
+      "dimensions": "512×512",
+      "usage": "app-icon-512"
+    }
+  ]
+}
