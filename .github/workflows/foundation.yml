@@ -39,6 +39,8 @@ jobs:
           npx --no-install playwright install --with-deps chromium firefox webkit
       - name: Render brand specimens and test themes, states and reflow
         run: cd qualification/p02 && node brand-browser.mjs
+      - name: Verify public and anonymous workspace route matrix
+        run: cd qualification/p02 && node shell-browser.mjs
       - name: Audit dependencies
         run: |
           mkdir -p evidence-ci
