@@ -37,6 +37,8 @@ jobs:
           cd qualification/p02
           npm ci --ignore-scripts
           npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Independent SME oracle across actual browser runtimes
+        run: cd qualification/p02 && node exact-browser.mjs
       - name: Render brand specimens and test themes, states and reflow
         run: cd qualification/p02 && node brand-browser.mjs
       - name: Verify public and anonymous workspace route matrix

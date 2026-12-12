@@ -6,11 +6,11 @@ const fail=(code,status)=>{throw new Fault(code,status);};
 const result=fn=>{try{return {status:'valid',value:fn()};}catch(e){if(e instanceof Fault)return {status:e.status,code:e.code};throw e;}};
 const abs=n=>n<0n?-n:n;
 function bounded(n){if(abs(n).toString(2).length>LIMITS.bits)fail('RESOURCE_LIMIT');return n;}
-function bigint(s){if(typeof s!=='string'||!/^[-]?\d+$/.test(s))fail('INVALID_INTEGER');if(s.length>LIMITS.digits+1)fail('RESOURCE_LIMIT');return bounded(BigInt(s));}
+function bigint(s){if(typeof s!=='string'||!/^[-]?\d+$/.test(s))fail('INVALID_INTEGER');if(s.replace(/^-/,'').length>LIMITS.digits)fail('RESOURCE_LIMIT');return bounded(BigInt(s));}
 function gcd(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;}
 function rat(n,d=1n){if(!d)fail('ZERO_DENOMINATOR');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [bounded(n/g),bounded(d/g)];}
 function pack([n,d]){return d===1n?Object.freeze({kind:'Integer',exact:true,value:String(n)}):Object.freeze({kind:'Rational',exact:true,numerator:String(n),denominator:String(d)});}
-function stored(s){if(typeof s!=='string'||s.length>1235||! /^-?(0|[1-9]\d*)$/.test(s))fail('INVALID_VALUE');return bounded(BigInt(s));}
+function stored(s){if(typeof s!=='string'||s.length>1235||! /^(?:0|-?[1-9]\d*)$/.test(s))fail('INVALID_VALUE');return bounded(BigInt(s));}
 function unpack(v){if(!v||typeof v!=='object'||v.exact!==true)fail('EXACT_REQUIRED');if(v.kind==='Integer')return [stored(v.value),1n];if(v.kind==='Rational'){const n=stored(v.numerator),d=stored(v.denominator);if(d<=1n||gcd(n,d)!==1n)fail('NONCANONICAL_VALUE');return [n,d];}
  if(v.kind==='Decimal'){const n=stored(v.coefficient);if(!Number.isInteger(v.scale)||v.scale<0||v.scale>LIMITS.places)fail('INVALID_PRECISION');return rat(n,10n**BigInt(v.scale));}fail('UNSUPPORTED_VALUE','unsupported');}
 function number(s){if(s.length>LIMITS.input)fail('RESOURCE_LIMIT');if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s))fail('INVALID_NUMBER');const [a,b='']=s.split('.');if(a.length+b.length>LIMITS.digits||b.length>LIMITS.places)fail('RESOURCE_LIMIT');const n=bigint((a||'0')+b);return rat(n,10n**BigInt(b.length));}
