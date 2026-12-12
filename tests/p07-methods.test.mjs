@@ -33,3 +33,16 @@ test('P07 domain and malformed input controls',()=>{
  assert.equal(assessAnswer(null,'1').status,'invalid');
  assert.equal(assessAnswer({methodId:'unknown'},'1').status,'unsupported');
 });
+
+import {execFileSync} from 'node:child_process';
+test('P07 independent Python candidate witness oracle',()=>{
+ const o=JSON.parse(execFileSync('python3',['tests/oracles/p07.py'],{encoding:'utf8',timeout:30000,maxBuffer:8*1024*1024}));
+ assert.equal(o.cases.length,800);
+ for(const [i,c] of o.cases.entries()){
+  const r=assess(c.task,c.answer,c.witness);
+  assert.equal(yes(r.answer).correct,true,'answer '+i);
+  assert.equal(r.reasoning.status,'valid','witness '+i+' '+JSON.stringify(r.reasoning));
+  assert.equal(validateStep(c.task,c.invalidWitness).status,'invalid','negative '+i);
+ }
+ console.log(JSON.stringify({oracle:'Python Fraction/statistics independent candidate witnesses',seed:o.seed,cases:o.cases.length,assertions:o.cases.length*3,status:'PASS'}));
+});
