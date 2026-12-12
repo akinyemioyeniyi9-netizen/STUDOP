@@ -52,6 +52,8 @@ jobs:
         run: cd qualification/p02 && node methods-browser.mjs
       - name: Independent seeded question oracle and hint runtime verification
         run: cd qualification/p02 && node questions-browser.mjs
+      - name: Independent SVE oracle and actual interactive SVG/Babylon scenes
+        run: cd qualification/p02 && node p09-browser.mjs
       - name: Render brand specimens and test themes, states and reflow
         run: cd qualification/p02 && node brand-browser.mjs
       - name: Verify public and anonymous workspace route matrix
